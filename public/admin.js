@@ -859,13 +859,28 @@ function flipPill(btn) {
 function renderSessDays(selected = []) {
   document.getElementById('sessDays').innerHTML = dayPills(WEEKDAY_ORDER, selected, 'flipPill(this); updateSessPreview()');
 }
+// Chrome fires "change" on a date box while you're still typing the year:
+// after the first digit, "2" is already the valid date 0002-11-16. Treat any
+// year before 2000 as "still typing" and ignore it.
+function isCompleteDate(v) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(v || '') && Number(v.slice(0, 4)) >= 2000;
+}
+
+let autoStartDay = null; // the weekday pill we ticked for the user (moved if the date changes)
 function syncStartDay() {
   const start = document.getElementById('sessStart').value;
   const box = document.getElementById('sessDays');
-  if (start && pillsSelected(box).length === 0) {
+  if (isCompleteDate(start)) {
     const d = new Date(start + 'T00:00:00Z').getUTCDay();
-    const btn = box.querySelector(`[data-day="${d}"]`);
-    if (btn) flipPill(btn);
+    const picked = pillsSelected(box);
+    // Tick the start date's weekday if nothing is picked yet, or move the pill
+    // we ticked automatically last time; never touch days the user picked.
+    if (picked.length === 0 || (picked.length === 1 && picked[0] === autoStartDay && autoStartDay !== d)) {
+      if (picked.length === 1) flipPill(box.querySelector(`[data-day="${autoStartDay}"]`));
+      const btn = box.querySelector(`[data-day="${d}"]`);
+      if (btn && btn.getAttribute('aria-pressed') !== 'true') flipPill(btn);
+      autoStartDay = d;
+    }
   }
   updateSessPreview();
 }
@@ -877,7 +892,7 @@ function toggleRepeatFields() {
 // Builds the list of dates the form describes.
 function buildSessDates() {
   const start = document.getElementById('sessStart').value;
-  if (!start) return [];
+  if (!isCompleteDate(start)) return [];
   const step = parseInt(document.getElementById('sessRepeat').value, 10);
   if (step === 1) return [start];
   const weeks = Math.min(52, Math.max(1, parseInt(document.getElementById('sessCount').value, 10) || 1));
@@ -1405,6 +1420,10 @@ async function saveStudentClassSessions(input, classId) {
 
 async function saveStudentClassStart(input, classId) {
   const c = enrData.classes.find((x) => x.id === classId);
+  // Still typing the year (e.g. "0002"): wait for the full date. Saving now
+  // would redraw the list and kick the cursor out of the box mid-typing.
+  if (input.value && !isCompleteDate(input.value)) return;
+  if ((input.value || '') === (c.enrolled.startDate || '')) return; // nothing changed
   try {
     await api(`/portal/admin/enrollments/${c.enrolled.bookingId}`, { method: 'PUT', body: JSON.stringify({ startDate: input.value }) });
     showToast(input.value ? `Starts ${attFmtDate(input.value)}.` : 'Starts from the first class.');
