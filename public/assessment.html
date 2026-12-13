@@ -145,16 +145,16 @@
             <!-- Lead form -->
             <div id="form" class="lg:col-start-2 lg:row-start-1 lg:row-span-2 bg-white text-gray-900 rounded-3xl shadow-2xl p-6 sm:p-8 scroll-mt-20">
                 <div id="formWrap">
-                    <h2 class="text-xl font-bold mb-1">Request your free assessment</h2>
+                    <h2 class="text-xl font-bold mb-1">Book a free assessment, or just say hello</h2>
                     <p class="text-sm text-gray-500 mb-5">Takes 30 seconds. We'll call or text to schedule.</p>
                     <form id="leadForm" class="space-y-4" novalidate>
                         <div>
-                            <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                            <label for="email" class="block text-sm font-medium mb-1">Your Email</label>
                             <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="200"
                                    class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                         </div>
                         <div>
-                            <label for="parentName" class="block text-sm font-medium mb-1">Parent's name</label>
+                            <label for="parentName" class="block text-sm font-medium mb-1">Your Name</label>
                             <input id="parentName" name="parentName" required autocomplete="name" maxlength="100"
                                    class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                         </div>
@@ -195,7 +195,7 @@
                         <p id="formError" role="alert" class="hidden bg-red-50 text-red-600 text-sm rounded-xl px-4 py-3"></p>
                         <button id="submitBtn" type="submit"
                                 class="w-full bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 text-blue-900 py-4 rounded-2xl font-bold text-lg shadow-md disabled:opacity-60">
-                            Get my free assessment
+                            Send my request
                         </button>
                         <p class="text-xs text-gray-400 text-center">By submitting, you agree we may contact you by phone, text, or email about your request. See our <a href="/privacy.html" class="underline">privacy policy</a>.</p>
                     </form>
@@ -308,7 +308,7 @@
                 <a href="#form" onclick="track('cta_click',{location:'mid'})" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-6 py-3 rounded-2xl font-bold shadow-md">Get a free assessment</a>
                 <a href="tel:+12019087279" onclick="track('cta_click',{location:'mid_call'})" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> Call</a>
                 <a href="https://maps.app.goo.gl/tqFRSx3PgnXRtwZW6" target="_blank" rel="noopener noreferrer" onclick="track('cta_click',{location:'mid_visit'})" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-location-dot mr-1"></i> Visit in Person</a>
-                <a href="mailto:contact@eepcenter.com" onclick="track('cta_click',{location:'mid_message'})" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-envelope mr-1"></i> Quick Message</a>
+                <a href="#contactUs" onclick="track('cta_click',{location:'mid_message'})" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-envelope mr-1"></i> Quick Message</a>
             </div>
         </div>
     </section>
@@ -353,25 +353,29 @@
         </div>
     </section>
 
-    <!-- Final CTA + contact -->
-    <section class="py-14">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-8">
-                <h2 class="text-2xl sm:text-3xl font-bold mb-3">Ready to get started?</h2>
-                <p class="text-gray-500 mb-6">Request your free assessment, or reach us directly.</p>
-                <a href="#form" onclick="track('cta_click',{location:'bottom'})" class="inline-block bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-8 py-4 rounded-2xl font-bold text-lg shadow-md">Get my free assessment</a>
+    <!-- Contact us -->
+    <section id="contactUs" class="py-6 bg-blue-50 scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 text-center lg:text-left">
+                <h2 class="text-xl font-semibold text-gray-800">Contact Us</h2>
+                <div class="flex flex-wrap justify-center lg:justify-end gap-x-6 gap-y-2 text-sm">
+                    <a href="tel:+12019087279" class="inline-flex items-center gap-2 text-blue-700 hover:underline font-medium whitespace-nowrap"><i class="fa-solid fa-phone" aria-hidden="true"></i>+1 (201) 908-7279</a>
+                    <a href="mailto:contact@eepcenter.com" class="inline-flex items-center gap-2 text-blue-700 hover:underline font-medium"><i class="fa-solid fa-envelope" aria-hidden="true"></i>contact@eepcenter.com</a>
+                    <span class="inline-flex items-center gap-2 text-gray-700 whitespace-nowrap"><i class="fa-solid fa-clock text-blue-600" aria-hidden="true"></i>9 AM – 8 PM, every day</span>
+                    <a href="https://maps.app.goo.gl/tqFRSx3PgnXRtwZW6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-700 hover:underline font-medium whitespace-nowrap"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Pearl River, NY · Directions</a>
+                </div>
             </div>
-            <div class="grid sm:grid-cols-3 gap-4 text-center">
-                <a href="tel:+12019087279" onclick="track('click_call',{location:'footer'})" class="bg-blue-50 rounded-2xl p-5 hover:shadow-md">
-                    <i class="fa-solid fa-phone text-blue-600 text-xl mb-2"></i><div class="font-semibold">(201) 908-7279</div>
-                </a>
-                <a href="mailto:contact@eepcenter.com" class="bg-blue-50 rounded-2xl p-5 hover:shadow-md">
-                    <i class="fa-solid fa-envelope text-blue-600 text-xl mb-2"></i><div class="font-semibold break-all">contact@eepcenter.com</div>
-                </a>
-                <a href="https://maps.app.goo.gl/tqFRSx3PgnXRtwZW6" target="_blank" rel="noopener noreferrer" class="bg-blue-50 rounded-2xl p-5 hover:shadow-md">
-                    <i class="fa-solid fa-location-dot text-blue-600 text-xl mb-2"></i><div class="font-semibold">Pearl River, NY</div><div class="text-xs text-gray-500">Next to Retro Fitness · Get directions</div>
-                </a>
-            </div>
+            <form id="quickMessage" class="mt-5 pt-5 border-t border-blue-100" aria-labelledby="qmTitle">
+                <h3 id="qmTitle" class="text-sm font-semibold text-gray-800 mb-3 text-center lg:text-left">Have a question? Send us a quick message.</h3>
+                <div class="grid grid-cols-1 gap-3 lg:max-w-xl items-start">
+                    <input type="text" name="name" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-base lg:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="100" required>
+                    <input type="email" name="email" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-base lg:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Email address" aria-label="Email address" autocomplete="email" maxlength="200" required>
+                    <textarea name="question" rows="5" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-base lg:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y min-h-[150px] lg:min-h-[160px]" placeholder="Your question" aria-label="Your question" maxlength="1500" required></textarea>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white px-6 py-3 rounded-2xl text-sm font-semibold transition whitespace-nowrap lg:justify-self-start">Send message</button>
+                </div>
+                <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <p id="qmStatus" class="mt-3 text-sm text-center lg:text-left" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
@@ -462,7 +466,7 @@
           interests: Array.prototype.map.call(form.querySelectorAll('input[name=interests]:checked'), function(i){ return i.value; })
         };
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return showError('Please enter a valid email address.', form.email);
-        if (!f.parentName) return showError("Please enter the parent's name.", form.parentName);
+        if (!f.parentName) return showError("Please enter your name.", form.parentName);
         var digits = f.phone.replace(/\D/g, '');
         if (digits && (digits.length < 10 || digits.length > 15)) return showError('Please enter a valid phone number, or leave it blank.', form.phone);
 
@@ -484,10 +488,11 @@
           .catch(function(err){
             showError((err && err.message ? err.message : 'Something went wrong.') + ' You can also call us at (201) 908-7279.');
           })
-          .finally(function(){ btn.disabled = false; btn.textContent = 'Get my free assessment'; });
+          .finally(function(){ btn.disabled = false; btn.textContent = 'Send my request'; });
       });
     })();
     </script>
 
+    <script src="contact-form.js"></script>
 </body>
 </html>

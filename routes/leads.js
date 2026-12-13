@@ -81,7 +81,7 @@ router.post('/', (req, res) => {
   const interestsIn = Array.isArray(body.interests) ? body.interests : [];
   const interests = interestsIn.map((i) => clean(i, 60)).filter((i) => INTERESTS.includes(i));
 
-  if (!parentName) return res.status(400).json({ error: "Please enter the parent's name." });
+  if (!parentName) return res.status(400).json({ error: "Please enter your name." });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
   const phoneDigits = phone.replace(/\D/g, '');
   if (phoneDigits && (phoneDigits.length < 10 || phoneDigits.length > 15)) return res.status(400).json({ error: 'Please enter a valid phone number, or leave it blank.' });
