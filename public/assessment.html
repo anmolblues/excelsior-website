@@ -110,11 +110,9 @@
                 </span>
             </a>
             <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-700">
-                <a href="#about" class="hover:text-blue-600">Who We Are</a>
                 <a href="#programs" class="hover:text-blue-600">Programs</a>
-                <a href="#pricing" class="hover:text-blue-600">Pricing</a>
+                <a href="#about" class="hover:text-blue-600">Who We Are</a>
                 <a href="#faq" class="hover:text-blue-600">FAQ</a>
-                <a href="#blog" class="hover:text-blue-600">Blog</a>
             </nav>
             <a href="tel:+12019087279" onclick="track('click_call',{location:'header'})"
                class="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-4 py-2.5 rounded-2xl">
@@ -130,10 +128,9 @@
                 <span class="inline-block bg-yellow-400 text-blue-900 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4">Grades 3–12 · In person</span>
                 <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">Get $20 credit for selected program if you register today</h1>
                 <p class="text-lg text-blue-100">Find out where your child stands and what will help them grow. No cost, no obligation.</p>
-                <a href="https://maps.app.goo.gl/tqFRSx3PgnXRtwZW6" target="_blank" rel="noopener noreferrer" onclick="track('click_directions',{location:'hero'})"
-                   class="inline-flex items-center gap-2 mt-4 bg-white/10 hover:bg-white/20 rounded-2xl px-4 py-2 text-sm font-semibold">
+                <span class="inline-flex items-center gap-2 mt-4 bg-white/10 rounded-2xl px-4 py-2 text-sm font-semibold">
                     <i class="fa-solid fa-location-dot text-yellow-400"></i> In person in Pearl River, NY · next to Retro Fitness
-                </a>
+                </span>
             </div>
 
             <div class="lg:col-start-1 lg:row-start-2 order-last lg:order-none">
@@ -152,28 +149,28 @@
                     <p class="text-sm text-gray-500 mb-5">Takes 30 seconds. We'll call or text to schedule.</p>
                     <form id="leadForm" class="space-y-4" novalidate>
                         <div>
-                            <label for="parentName" class="block text-sm font-medium mb-1">Parent's name</label>
-                            <input id="parentName" name="parentName" required autocomplete="name" maxlength="100"
-                                   class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
-                        </div>
-                        <div>
-                            <label for="phone" class="block text-sm font-medium mb-1">Mobile phone</label>
-                            <input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="30" placeholder="(555) 555-5555"
-                                   class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
-                        </div>
-                        <div>
                             <label for="email" class="block text-sm font-medium mb-1">Email</label>
                             <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="200"
                                    class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                         </div>
                         <div>
-                            <label for="childName" class="block text-sm font-medium mb-1">Child's name</label>
-                            <input id="childName" name="childName" required autocomplete="off" maxlength="100"
+                            <label for="parentName" class="block text-sm font-medium mb-1">Parent's name</label>
+                            <input id="parentName" name="parentName" required autocomplete="name" maxlength="100"
                                    class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                         </div>
                         <div>
-                            <label for="studentGrade" class="block text-sm font-medium mb-1">Child's grade</label>
-                            <select id="studentGrade" name="studentGrade" required
+                            <label for="phone" class="block text-sm font-medium mb-1">Mobile phone <span class="text-gray-400 font-normal">(optional)</span></label>
+                            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="(555) 555-5555"
+                                   class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                        </div>
+                        <div>
+                            <label for="childName" class="block text-sm font-medium mb-1">Child's name <span class="text-gray-400 font-normal">(optional)</span></label>
+                            <input id="childName" name="childName" autocomplete="off" maxlength="100"
+                                   class="field w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                        </div>
+                        <div>
+                            <label for="studentGrade" class="block text-sm font-medium mb-1">Child's grade <span class="text-gray-400 font-normal">(optional)</span></label>
+                            <select id="studentGrade" name="studentGrade"
                                     class="field w-full border border-gray-300 rounded-xl px-4 py-3 bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                                 <option value="">Select grade</option>
                                 <option value="3">3rd grade</option><option value="4">4th grade</option><option value="5">5th grade</option>
@@ -230,6 +227,45 @@
         </div>
     </section>
 
+    <!-- Programs -->
+    <section id="programs" class="py-14 bg-gray-50 scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
+                <span class="text-sm font-bold uppercase tracking-wide text-blue-600">Programs</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-2">What your child can learn with us</h2>
+                <p class="text-gray-500">The free assessment helps us recommend the right starting point.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div data-program="math" class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/algebra.png" alt="" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Math</h3><p class="text-sm text-gray-600">From building strong foundations to advanced problem solving.</p></div>
+                </div>
+                <div data-program="coding" class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/python.png" alt="" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Coding</h3><p class="text-sm text-gray-600">Scratch, Python, and web projects, from first steps to real builds.</p></div>
+                </div>
+                <div data-program="stem" class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/robotics.png" alt="" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Robotics &amp; STEM</h3><p class="text-sm text-gray-600">Hands-on science and engineering challenges.</p></div>
+                </div>
+                <div data-program="writing" class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/writing.png" alt="" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Reading &amp; Writing</h3><p class="text-sm text-gray-600">Stories, arguments, and a confident written voice.</p></div>
+                </div>
+                <div data-program="speaking" class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-40 bg-gray-900 overflow-hidden"><img src="images/publicspeaking.png" alt="" loading="lazy" class="w-full h-full object-cover"></div>
+                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Public Speaking &amp; Debate</h3><p class="text-sm text-gray-600">Think on your feet, argue clearly, and present with confidence.</p></div>
+                </div>
+                <div data-program="test_prep" class="bg-white rounded-3xl shadow-sm overflow-hidden">
+                    <div class="h-40 hero-bg flex items-center justify-center text-white">
+                        <div class="text-center"><i class="fa-solid fa-pen-to-square text-4xl mb-2"></i><div class="font-bold tracking-wide">SAT · PSAT · ACT</div></div>
+                    </div>
+                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Test Prep</h3><p class="text-sm text-gray-600">SAT/ACT and grade-level exams, with a plan that fits the timeline.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Who we are -->
     <section id="about" class="py-14 scroll-mt-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
@@ -263,96 +299,17 @@
         </div>
     </section>
 
-    <!-- Programs -->
-    <section id="programs" class="py-14 bg-gray-50 scroll-mt-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-8">
-                <span class="text-sm font-bold uppercase tracking-wide text-blue-600">Programs</span>
-                <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-2">What your child can learn with us</h2>
-                <p class="text-gray-500">The free assessment helps us recommend the right starting point.</p>
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                <a href="#form" data-program="math" onclick="track('program_click',{program:'math'})" class="group bg-white rounded-3xl shadow-sm hover:shadow-lg transition overflow-hidden">
-                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/algebra.png" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
-                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Math</h3><p class="text-sm text-gray-600">From building strong foundations to advanced problem solving.</p></div>
-                </a>
-                <a href="#form" data-program="coding" onclick="track('program_click',{program:'coding'})" class="group bg-white rounded-3xl shadow-sm hover:shadow-lg transition overflow-hidden">
-                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/python.png" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
-                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Coding</h3><p class="text-sm text-gray-600">Scratch, Python, and web projects, from first steps to real builds.</p></div>
-                </a>
-                <a href="#form" data-program="stem" onclick="track('program_click',{program:'stem'})" class="group bg-white rounded-3xl shadow-sm hover:shadow-lg transition overflow-hidden">
-                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/robotics.png" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
-                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Robotics &amp; STEM</h3><p class="text-sm text-gray-600">Hands-on science and engineering challenges.</p></div>
-                </a>
-                <a href="#form" data-program="writing" onclick="track('program_click',{program:'writing'})" class="group bg-white rounded-3xl shadow-sm hover:shadow-lg transition overflow-hidden">
-                    <div class="h-40 bg-blue-50 overflow-hidden"><img src="images/writing.png" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
-                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Reading &amp; Writing</h3><p class="text-sm text-gray-600">Stories, arguments, and a confident written voice.</p></div>
-                </a>
-                <a href="#form" data-program="speaking" onclick="track('program_click',{program:'speaking'})" class="group bg-white rounded-3xl shadow-sm hover:shadow-lg transition overflow-hidden">
-                    <div class="h-40 bg-gray-900 overflow-hidden"><img src="images/publicspeaking.png" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition"></div>
-                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Public Speaking &amp; Debate</h3><p class="text-sm text-gray-600">Think on your feet, argue clearly, and present with confidence.</p></div>
-                </a>
-                <a href="#form" data-program="test_prep" onclick="track('program_click',{program:'test_prep'})" class="group bg-white rounded-3xl shadow-sm hover:shadow-lg transition overflow-hidden">
-                    <div class="h-40 hero-bg flex items-center justify-center text-white">
-                        <div class="text-center"><i class="fa-solid fa-pen-to-square text-4xl mb-2"></i><div class="font-bold tracking-wide">SAT · PSAT · ACT</div></div>
-                    </div>
-                    <div class="p-5"><h3 class="font-semibold text-lg mb-1">Test Prep</h3><p class="text-sm text-gray-600">SAT/ACT and grade-level exams, with a plan that fits the timeline.</p></div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Classes & pricing (live from /api/classes, same data as the homepage) -->
-    <section id="pricing" class="py-14 scroll-mt-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-8">
-                <span class="text-sm font-bold uppercase tracking-wide text-blue-600">Classes &amp; pricing</span>
-                <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-2">Current classes</h2>
-                <p class="text-gray-500">Prices shown per class.</p>
-                <p class="inline-flex items-center gap-2 mt-3 bg-yellow-100 text-yellow-900 text-sm font-semibold px-4 py-2 rounded-full"><i class="fa-solid fa-gift"></i> Register today and get a $20 credit toward your selected program</p>
-            </div>
-            <div id="classPriceList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                <div class="text-gray-400 text-sm">Loading classes…</div>
-            </div>
-            <div class="text-center mt-6">
-                <button id="showAllClasses" type="button" class="hidden bg-gray-100 hover:bg-gray-200 text-gray-900 px-6 py-3 rounded-2xl font-semibold">Show all classes</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="py-14">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-8">
-                <span class="text-sm font-bold uppercase tracking-wide text-blue-600">How it works</span>
-                <h2 class="text-2xl sm:text-3xl font-bold mt-2">Three simple steps</h2>
-            </div>
-            <ol class="grid sm:grid-cols-3 gap-4">
-                <li class="bg-gray-50 rounded-3xl p-6">
-                    <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-3">1</div>
-                    <h3 class="font-semibold mb-1">Request</h3>
-                    <p class="text-sm text-gray-600">Fill out the short form. It takes about 30 seconds.</p>
-                </li>
-                <li class="bg-gray-50 rounded-3xl p-6">
-                    <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-3">2</div>
-                    <h3 class="font-semibold mb-1">Schedule</h3>
-                    <p class="text-sm text-gray-600">We call or text to find a time that works for you.</p>
-                </li>
-                <li class="bg-gray-50 rounded-3xl p-6">
-                    <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-3">3</div>
-                    <h3 class="font-semibold mb-1">Assess &amp; plan</h3>
-                    <p class="text-sm text-gray-600">Your child does the assessment, and we share a recommended plan. No pressure to sign up.</p>
-                </li>
-            </ol>
-        </div>
-    </section>
-
     <!-- Mid-page CTA -->
     <section class="hero-bg text-white py-12">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <h2 class="text-2xl sm:text-3xl font-bold mb-3">See where your child stands, for free</h2>
-            <p class="text-blue-100 mb-6">No cost, no obligation. Just a clear picture and a plan.</p>
-            <a href="#form" onclick="track('cta_click',{location:'mid'})" class="inline-block bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-8 py-4 rounded-2xl font-bold text-lg shadow-md">Get my free assessment</a>
+            <h2 class="text-2xl sm:text-3xl font-bold mb-3">Find the right class for your child</h2>
+            <p class="text-blue-100 mb-6">Book a free academic assessment, call us at (201) 908-7279, visit us in person, or send us a quick message.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#form" onclick="track('cta_click',{location:'mid'})" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-6 py-3 rounded-2xl font-bold shadow-md">Get a free assessment</a>
+                <a href="tel:+12019087279" onclick="track('cta_click',{location:'mid_call'})" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> Call</a>
+                <a href="https://maps.app.goo.gl/tqFRSx3PgnXRtwZW6" target="_blank" rel="noopener noreferrer" onclick="track('cta_click',{location:'mid_visit'})" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-location-dot mr-1"></i> Visit in Person</a>
+                <a href="mailto:contact@eepcenter.com" onclick="track('cta_click',{location:'mid_message'})" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-envelope mr-1"></i> Quick Message</a>
+            </div>
         </div>
     </section>
 
@@ -392,39 +349,6 @@
                     <summary class="font-semibold cursor-pointer">When are you open?</summary>
                     <p class="text-gray-600 mt-2 text-sm">9:00 AM – 8:00 PM, every day. We'll find an assessment time that fits your schedule.</p>
                 </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Blog -->
-    <section id="blog" class="py-14 bg-gray-50 scroll-mt-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-                <div>
-                    <span class="text-sm font-bold uppercase tracking-wide text-blue-600">From our blog</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold mt-2">Guides for parents</h2>
-                </div>
-                <a href="/blog.html" class="text-blue-600 font-semibold hover:underline">All articles <i class="fa-solid fa-arrow-right ml-1"></i></a>
-            </div>
-            <div class="grid md:grid-cols-3 gap-4 sm:gap-6">
-                <a href="/blog/choosing-the-right-enrichment-class.html" class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition p-6 flex flex-col">
-                    <div class="text-3xl mb-3">🧭</div>
-                    <h3 class="font-semibold text-lg mb-2">How to Choose the Right Enrichment Class for Your Child's Grade Level</h3>
-                    <p class="text-sm text-gray-600 flex-1">Matching subject, format, and pace to where your child is right now.</p>
-                    <span class="text-blue-600 text-sm font-semibold mt-4">Read article <i class="fa-solid fa-arrow-right ml-1"></i></span>
-                </a>
-                <a href="/blog/when-to-start-sat-act-prep.html" class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition p-6 flex flex-col">
-                    <div class="text-3xl mb-3">📝</div>
-                    <h3 class="font-semibold text-lg mb-2">When Should Your Child Start SAT/ACT Prep?</h3>
-                    <p class="text-sm text-gray-600 flex-1">Timing guidance by grade, and what to prioritize before full practice tests.</p>
-                    <span class="text-blue-600 text-sm font-semibold mt-4">Read article <i class="fa-solid fa-arrow-right ml-1"></i></span>
-                </a>
-                <a href="/blog/benefits-of-coding-classes-for-kids.html" class="bg-white rounded-3xl shadow-sm hover:shadow-lg transition p-6 flex flex-col">
-                    <div class="text-3xl mb-3">💻</div>
-                    <h3 class="font-semibold text-lg mb-2">5 Benefits of After-School Coding Classes for Kids</h3>
-                    <p class="text-sm text-gray-600 flex-1">What kids get out of coding beyond "learning to code."</p>
-                    <span class="text-blue-600 text-sm font-semibold mt-4">Read article <i class="fa-solid fa-arrow-right ml-1"></i></span>
-                </a>
             </div>
         </div>
     </section>
@@ -537,12 +461,10 @@
           website: form.website.value,
           interests: Array.prototype.map.call(form.querySelectorAll('input[name=interests]:checked'), function(i){ return i.value; })
         };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return showError('Please enter a valid email address.', form.email);
         if (!f.parentName) return showError("Please enter the parent's name.", form.parentName);
         var digits = f.phone.replace(/\D/g, '');
-        if (digits.length < 10 || digits.length > 15) return showError('Please enter a valid phone number.', form.phone);
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return showError('Please enter a valid email address.', form.email);
-        if (!f.childName) return showError("Please enter your child's name.", form.childName);
-        if (!f.studentGrade) return showError("Please choose your child's grade.", form.studentGrade);
+        if (digits && (digits.length < 10 || digits.length > 15)) return showError('Please enter a valid phone number, or leave it blank.', form.phone);
 
         Object.keys(attribution).forEach(function(k){ f[k] = attribution[k]; });
 
@@ -551,7 +473,7 @@
         fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) })
           .then(function(res){ return res.json().catch(function(){ return {}; }).then(function(data){ if(!res.ok) throw new Error(data.error || 'Something went wrong.'); return data; }); })
           .then(function(){
-            track('generate_lead', { form: 'free_assessment', student_grade: f.studentGrade, qr_code: attribution.qrCode || '(none)' });
+            track('generate_lead', { form: 'free_assessment', student_grade: f.studentGrade || '(none)', qr_code: attribution.qrCode || '(none)' });
             document.getElementById('formWrap').classList.add('hidden');
             var thanks = document.getElementById('thanks');
             thanks.classList.remove('hidden');
@@ -567,90 +489,5 @@
     })();
     </script>
 
-    <script>
-    // Classes & pricing: live class list + "From $X" on the program cards.
-    (function(){
-      var host = document.getElementById('classPriceList');
-      var moreBtn = document.getElementById('showAllClasses');
-      if (!host) return;
-      var INITIAL = 6;
-      // Which classes count toward each program card (by subject, or by title keyword).
-      var PROGRAMS = {
-        math:     { subjects: ['math'] },
-        coding:   { subjects: ['coding'], exclude: /robot/i },
-        stem:     { subjects: ['science', 'science lab', 'stem'], titles: /robot/i },
-        writing:  { subjects: ['english', 'writing', 'reading'] },
-        speaking: { subjects: ['public speaking', 'debate'] },
-        test_prep:{ subjects: ['test prep', 'sat', 'act'] }
-      };
-      function esc(s){ var d=document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
-      function money(n){ n = Number(n) || 0; return '$' + (n % 1 ? n.toFixed(2) : n); }
-      function unit(u){ u = String(u || 'per class').trim(); return u.replace(/^per\s+/i, '/ '); }
-      // In person first: "online/in-person" reads "In person or Online".
-      function fmt(f){ return String(f || '').split('/').map(function(x){ return x.trim(); })
-        .sort(function(a, b){ return (b === 'in-person') - (a === 'in-person'); })
-        .map(function(x){ return x === 'in-person' ? 'In person' : x.charAt(0).toUpperCase() + x.slice(1); }).join(' or '); }
-      function inPerson(c){ return /in-person/i.test(c.format || '') ? 1 : 0; }
-      function matches(c, rule){
-        var subj = String(c.subject || '').toLowerCase();
-        if (rule.exclude && rule.exclude.test(c.title)) return false;
-        return rule.subjects.indexOf(subj) !== -1 || (rule.titles && rule.titles.test(c.title));
-      }
-      function card(c){
-        var seats = c.spotsLeft <= 0 ? '<span class="text-red-600 font-semibold">Full – join waitlist</span>'
-                  : c.spotsLeft <= 3 ? '<span class="text-amber-600 font-semibold">' + c.spotsLeft + ' spot' + (c.spotsLeft === 1 ? '' : 's') + ' left</span>'
-                  : '<span class="text-green-700 font-semibold">Open</span>';
-        var img = c.image ? '<div class="h-36 bg-blue-50 overflow-hidden"><img src="' + esc(c.image) + '" alt="" loading="lazy" class="w-full h-full object-cover"></div>' : '';
-        return '<div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">' + img +
-          '<div class="p-5 flex flex-col flex-1">' +
-            '<div class="flex items-start justify-between gap-3 mb-2">' +
-              '<div><div class="text-xs font-semibold text-blue-700 mb-1">' + esc(c.subject) + '</div>' +
-              '<h3 class="font-semibold leading-snug">' + esc(c.title) + '</h3></div>' +
-              '<div class="text-right shrink-0"><div class="text-2xl font-extrabold text-blue-700 leading-none">' + money(c.price) + '</div>' +
-              '<div class="text-xs text-gray-500 mt-1">' + esc(unit(c.priceUnit)) + '</div></div>' +
-            '</div>' +
-            '<div class="text-sm text-gray-600 space-y-1 mb-4">' +
-              '<div><i class="fa-solid fa-user-graduate w-4 text-gray-400"></i> Ages ' + esc(c.ageMin) + '–' + esc(c.ageMax) + '</div>' +
-              (c.schedule ? '<div><i class="fa-regular fa-clock w-4 text-gray-400"></i> ' + esc(c.schedule) + '</div>' : '') +
-              (c.format ? '<div><i class="fa-solid fa-location-dot w-4 text-gray-400"></i> ' + esc(fmt(c.format)) + '</div>' : '') +
-              '<div><i class="fa-solid fa-chair w-4 text-gray-400"></i> ' + seats + '</div>' +
-            '</div>' +
-            '<a href="#form" onclick="track(\'pricing_click\',{class_id:' + Number(c.id) + '})" class="mt-auto text-center bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl font-semibold text-sm">Get started</a>' +
-          '</div></div>';
-      }
-      fetch('/api/classes').then(function(r){ return r.json(); }).then(function(data){
-        // Mix subjects so the first few cards aren't all one subject:
-        // take one class from each subject in turn (cheapest first within a subject).
-        var bySubject = {};
-        (data.classes || []).forEach(function(c){ (bySubject[c.subject] = bySubject[c.subject] || []).push(c); });
-        var groups = Object.keys(bySubject).sort().map(function(k){
-          return bySubject[k].sort(function(a, b){ return inPerson(b) - inPerson(a) || a.price - b.price || String(a.title).localeCompare(String(b.title)); });
-        });
-        var classes = [];
-        for (var i = 0; groups.some(function(g){ return g.length > i; }); i++) {
-          groups.forEach(function(g){ if (g[i]) classes.push(g[i]); });
-        }
-        if (!classes.length) { host.innerHTML = '<p class="text-gray-500 text-center sm:col-span-2 lg:col-span-3">New classes are coming soon. Call us at (201) 908-7279 for current pricing.</p>'; return; }
-        function render(all){
-          host.innerHTML = (all ? classes : classes.slice(0, INITIAL)).map(card).join('');
-          moreBtn.classList.toggle('hidden', all || classes.length <= INITIAL);
-        }
-        render(false);
-        moreBtn.textContent = 'Show all ' + classes.length + ' classes';
-        moreBtn.onclick = function(){ render(true); track('pricing_show_all', {}); };
-
-        // "From $X / class" on each program card that has matching classes
-        Object.keys(PROGRAMS).forEach(function(key){
-          var el = document.querySelector('[data-program="' + key + '"] h3');
-          var list = classes.filter(function(c){ return matches(c, PROGRAMS[key]); });
-          if (!el || !list.length) return;
-          var min = list.reduce(function(m, c){ return Number(c.price) < Number(m.price) ? c : m; });
-          el.insertAdjacentHTML('afterend', '<div class="text-sm font-semibold text-blue-700 mb-1">From ' + money(min.price) + ' ' + esc(unit(min.priceUnit)) + '</div>');
-        });
-      }).catch(function(){
-        host.innerHTML = '<p class="text-gray-500 text-center sm:col-span-2 lg:col-span-3">Call us at (201) 908-7279 for current class pricing.</p>';
-      });
-    })();
-    </script>
 </body>
 </html>
