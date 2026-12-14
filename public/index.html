@@ -91,7 +91,6 @@
                 <!-- Menu -->
                 <div class="hidden lg:flex items-center gap-2 xl:gap-6 text-sm font-medium shrink-0">
                     <a href="/#classOfferings" class="font-semibold inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-2 max-[380px]:px-1 sm:px-4 lg:px-3 xl:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm transition"><b>Courses<br class="sm:hidden"> Offered</b></a>
-                    <a href="#getStarted" onclick="eepTrack('cta_click',{location:'nav'})" class="font-semibold inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 xl:px-4 text-sm py-3 text-center leading-tight rounded-2xl shadow-sm transition"><b>Free Assessment</b></a>
                     <a href="/#contactUs" class="font-semibold inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-2 max-[380px]:px-1 sm:px-4 lg:px-3 xl:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm transition"><b>Contact<br class="sm:hidden"> Us</b></a>
                 </div>
 
@@ -129,7 +128,6 @@
                  They wrap onto a second row if they don't fit on one. -->
             <div class="lg:hidden pb-3 flex flex-nowrap gap-1.5 sm:gap-2 text-sm font-semibold">
                 <a href="/#classOfferings" class="font-semibold flex-1 sm:flex-none justify-center inline-flex items-center gap-2 bg-blue-600 text-white px-2 max-[380px]:px-1 sm:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm sm:shrink-0">Courses<br class="sm:hidden"> Offered</a>
-                <a href="#getStarted" onclick="eepTrack('cta_click',{location:'nav_mobile'})" class="font-semibold flex-1 sm:flex-none justify-center inline-flex items-center gap-2 bg-blue-600 text-white px-2 max-[380px]:px-1 sm:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm sm:shrink-0">Free<br class="sm:hidden"> Assessment</a>
                 <a href="/#contactUs" class="font-semibold flex-1 sm:flex-none justify-center inline-flex items-center gap-2 bg-blue-600 text-white px-2 max-[380px]:px-1 sm:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm sm:shrink-0">Contact<br class="sm:hidden"> Us</a>
             </div>
         </div>
@@ -145,10 +143,6 @@
                         Tutoring, test prep &amp; enrichment in Pearl River for Grades 3–12
                     </h1>
                     <p class="text-lg text-blue-100 max-w-xl">Small, in-person* classes in math, reading &amp; writing, coding, robotics, debate and SAT/AMC prep, taught by real instructors who know your child by name.<span class="block text-sm text-blue-200 mt-2">*Online is also offered.</span></p>
-                    <div class="flex flex-wrap gap-3">
-                        <a href="#getStarted" onclick="eepTrack('cta_click',{location:'hero'})" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-6 py-3.5 rounded-2xl font-bold shadow-md">Book a free assessment</a>
-                        <a href="tel:+12019087279" onclick="eepTrack('click_call',{location:'hero'})" class="bg-white/10 hover:bg-white/20 px-6 py-3.5 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> (201) 908-7279</a>
-                    </div>
                 </div>
 
                 <!-- Short lead form (posts to /api/leads, same as the assessment page) -->
@@ -160,23 +154,23 @@
                             <div>
                                 <label for="hlEmail" class="block text-sm font-medium mb-1">Your Email</label>
                                 <input id="hlEmail" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="200"
-                                       class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                                       class="w-full h-12 text-base border border-gray-300 rounded-xl px-4 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                             </div>
                             <div>
                                 <label for="hlName" class="block text-sm font-medium mb-1">Your Name</label>
                                 <input id="hlName" name="parentName" required autocomplete="name" maxlength="100"
-                                       class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                                       class="w-full h-12 text-base border border-gray-300 rounded-xl px-4 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label for="hlPhone" class="block text-sm font-medium mb-1">Phone <span class="text-gray-400 font-normal">(optional)</span></label>
                                     <input id="hlPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"
-                                           class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                                           class="w-full h-12 text-base border border-gray-300 rounded-xl px-4 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                                 </div>
                                 <div>
                                     <label for="hlGrade" class="block text-sm font-medium mb-1">Grade <span class="text-gray-400 font-normal">(optional)</span></label>
                                     <select id="hlGrade" name="studentGrade"
-                                            class="w-full border border-gray-300 rounded-xl px-3 py-3 bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                                            class="w-full h-12 text-base border border-gray-300 rounded-xl px-4 bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
                                         <option value="">Select</option>
                                         <option value="3">3rd</option><option value="4">4th</option><option value="5">5th</option>
                                         <option value="6">6th</option><option value="7">7th</option><option value="8">8th</option>
