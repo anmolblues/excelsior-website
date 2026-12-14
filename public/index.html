@@ -299,10 +299,17 @@
 
     <!-- Why EEP + photos -->
     <section id="whyEEP" class="py-16 bg-gray-50 scroll-mt-32">
-        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-center">
-            <div>
+        <!-- Phones: heading, photos, then text. Desktop: heading + text on the left, photos on the right. -->
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-x-10 gap-y-6">
+            <div class="lg:col-start-1 lg:row-start-1 lg:self-end">
                 <span class="text-sm font-bold uppercase tracking-wide text-blue-600">Why EEP</span>
-                <h2 class="text-3xl font-semibold mt-2 mb-4">A neighborhood learning center that knows your child</h2>
+                <h2 class="text-3xl font-semibold mt-2">A neighborhood learning center that knows your child</h2>
+            </div>
+            <div class="grid gap-4 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+                <img src="images/eep-grand-opening.jpg" alt="Ribbon cutting at the EEP grand opening with the Town of Orangetown" loading="lazy" class="w-full aspect-[16/9] object-cover rounded-3xl shadow-sm">
+                <img src="images/eep-classroom-why.jpg" alt="The EEP classroom in Pearl River with colorful round tables" loading="lazy" class="w-full aspect-[16/9] object-cover rounded-3xl shadow-sm">
+            </div>
+            <div class="lg:col-start-1 lg:row-start-2 lg:self-start">
                 <p class="text-gray-600 mb-6">We built EEP around one idea: kids learn best when they feel seen, are challenged at the right level, and are curious about what they're studying.</p>
                 <ul class="space-y-4">
                     <li class="flex gap-3"><i class="fa-solid fa-circle-check text-blue-600 mt-1" aria-hidden="true"></i><span><b>Real instructors, in person.</b> Face-to-face teaching, not pre-recorded videos. Lessons adapt to how your child learns.</span></li>
@@ -312,7 +319,6 @@
                 </ul>
                 <a href="#getStarted" onclick="eepTrack('cta_click',{location:'why_eep'})" class="inline-block mt-8 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-semibold">Book a free assessment</a>
             </div>
-            <img src="images/eep-classroom-why.jpg" alt="The EEP classroom in Pearl River with colorful round tables" loading="lazy" class="w-full aspect-[16/9] object-cover rounded-3xl shadow-sm">
         </div>
     </section>
 
