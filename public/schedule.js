@@ -58,7 +58,8 @@
   }
 
   // Filter buttons
-  document.getElementById('bandButtons').outerHTML = TABLE_BANDS.map(function(k){
+  var bandBtnsEl = document.getElementById('bandButtons');
+  if (bandBtnsEl) bandBtnsEl.outerHTML = TABLE_BANDS.map(function(k){
     return '<button type="button" class="bandbtn band-'+k+' px-2 max-[380px]:px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[13px] max-[380px]:text-[12px] sm:text-sm font-semibold border whitespace-nowrap" data-band="'+k+'" aria-pressed="false" aria-label="'+esc(BANDS[k])+'">'+esc(SHORT[k])+'</button>';
   }).join('');
 
@@ -68,13 +69,16 @@
       var th = document.querySelector('[data-daycol="'+today+'"]');
       if (th) { th.classList.add('is-today'); th.innerHTML = DAYS[today-1] + ' <span class="text-xs font-bold bg-blue-100 text-blue-700 rounded-full px-2 py-0.5 ml-1">Today</span>'; }
     }
-    document.getElementById('gridBody').innerHTML = SCHEDULE.map(function(row){
+    var gridBody = document.getElementById('gridBody');
+    if (!gridBody) return;   // schedule table not on this page
+    gridBody.innerHTML = SCHEDULE.map(function(row){
       return '<tr class="align-top">' +
-        '<td class="px-4 py-4 whitespace-nowrap">'+esc(row.time)+'</td>' +
+        // Row label: the grade group (class times are not shown, so we can stay flexible).
+        '<td class="px-4 py-4">'+esc(BANDS[row.classes[0][2]] || '')+'</td>' +
         row.classes.map(function(c, i){
           var dim = inBand(c[2], band) ? '' : ' dim';
           var isToday = (today - 1) === i ? ' is-today' : '';
-          return '<td class="p-2'+isToday+'"><div class="slot band-'+c[2]+dim+' rounded-xl px-3 py-2 h-full">' +
+          return '<td class="p-2'+isToday+'"><div class="slot band-'+c[2]+dim+' h-full">' +
             '<div class="font-semibold leading-snug">'+esc(c[0])+'</div>' +
             '<div class="text-xs mt-0.5 opacity-80">'+esc(c[1])+'</div></div></td>';
         }).join('') +
@@ -213,34 +217,12 @@
   function money2(v){ return pricesLocked() ? '$88.88' : '$' + v.toFixed(2); }
   function moneyTotal(v){ if (pricesLocked()) return '$888'; return '$' + (Math.round(v * 100) % 100 === 0 ? v.toFixed(0) : v.toFixed(2)); }
   function sessionBlock(key, t){
-    var d = SESSION_TOTALS[key];
-    if (!d) return '';
-    var fmt = tileFmt[key] == null ? 1 : tileFmt[key];
-    var totals = d[fmt];
-    var rows = [[6, '6 sessions', ''], [10, '10 sessions', 'Save 5%'], [20, '20 sessions', 'Best value · Save 10%']];
-    var html = '<div class="rounded-2xl bg-gray-50 border border-gray-100 p-3">' +
-      '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mb-1">' +
-        '<div class="text-[11px] leading-tight uppercase tracking-wide font-semibold text-gray-500 whitespace-nowrap">Student-teacher ratio</div>' +
-        '<div class="inline-flex rounded-full bg-white border border-gray-200 p-0.5" role="group" aria-label="Class format">' +
-          FMT_SHORT.map(function(lab, i){
-            return '<button type="button" class="tilefmt px-2.5 py-1 rounded-full text-xs font-semibold ' + (i === fmt ? 'bg-blue-900 text-white' : 'text-gray-700 hover:bg-gray-100') + '" data-key="' + esc(key) + '" data-fmt="' + i + '" aria-pressed="' + (i === fmt) + '" title="' + FMT_LABELS[i] + '" aria-label="' + FMT_LABELS[i] + '">' + lab + '</button>';
-          }).join('') +
-        '</div></div>' +
-      rows.map(function(r, i){
-        var tot = totals[i];
-        return '<div class="flex items-center justify-between gap-3 py-2' + (i ? ' border-t border-gray-200' : '') + '">' +
-          '<div><div class="text-sm font-semibold text-gray-800">' + r[1] + '</div>' +
-            (r[2] ? '<div class="text-[11px] font-semibold text-emerald-700 whitespace-nowrap">' + r[2] + '</div>' : '') + '</div>' +
-          '<div class="text-right whitespace-nowrap' + (pricesLocked() ? ' price-blur" aria-hidden="true' : '') + '"><div><span class="text-lg font-bold text-gray-900">' + money2(tot / r[0]) + '</span></div>' +
-            '<div class="text-[11px] text-gray-500">Total ' + moneyTotal(tot) + '</div></div></div>';
-      }).join('') +
-      (t.name === 'After-school Homework Help' ? '<div class="text-[11px] text-gray-500 border-t border-gray-200 pt-2">Each session is one 2-hour afternoon (2:30–4:30 PM).</div>' : '') +
-      '<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-gray-200 pt-3 mt-1 text-sm font-bold">' +
-        (pricesLocked() ? '<a href="' + LOCK_URL + '" class="price-lock text-blue-700 hover:text-blue-900 underline">See Pricing</a>' : '') +
+    // Student-teacher ratio and 6/10/20 session packages are no longer shown on the tiles;
+    // SESSION_TOTALS is still used for "Starting at $X/hr" in the tile header.
+    return '<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-gray-100 pt-3 text-sm font-bold">' +
+        '<a href="/#getStarted" class="text-blue-700 hover:text-blue-900 underline">Free assessment</a>' +
         '<a href="/#contactUs" class="qmlink text-blue-700 hover:text-blue-900 underline"><i class="fa-solid fa-envelope mr-1"></i>Quick Message</a>' +
-      '</div>' +
       '</div>';
-    return html;
   }
 
   // One tile per class (and per grade group for the after-school class), built from SCHEDULE.
@@ -296,8 +278,8 @@
         '</div>' +
         '<div class="p-5 flex flex-col flex-1 gap-4">' +
           '<div class="flex items-start gap-3 text-sm">' +
-            '<i class="fa-regular fa-clock text-gray-400 mt-1"></i>' +
-            '<div><div class="font-semibold text-gray-800">'+esc(days)+'</div><div class="text-gray-500">'+esc(t.time)+'</div></div>' +
+            '<i class="fa-regular fa-calendar text-gray-400 mt-1"></i>' +
+            '<div class="font-semibold text-gray-800">'+esc(days)+'</div>' +
           '</div>' +
           '<div class="mt-auto">' + priceFn(k, t) + '</div>' +
           (footFn ? footFn(k, t) : '') +

@@ -72,8 +72,8 @@
 <body class="font-sans bg-white text-gray-900">
 
     <!-- Top Banner -->
-    <div class="bg-blue-700 text-white text-center py-2 text-sm font-medium">
-        Where Curiosity Sparks Creativity!
+    <div class="bg-blue-700 text-white text-center py-2 px-4 text-sm font-medium">
+        Free academic assessment for Grades 3–12 · <a href="tel:+12019087279" onclick="eepTrack('click_call',{location:'top_banner'})" class="underline font-semibold whitespace-nowrap">Call (201) 908-7279</a>
     </div>
 
     <!-- Navigation -->
@@ -97,7 +97,6 @@
 
                 <!-- Menu -->
                 <div class="hidden lg:flex items-center gap-2 xl:gap-6 text-sm font-medium shrink-0">
-                    <a href="/#classSchedule" class="font-semibold inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 lg:px-3 xl:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm transition"><b>Course<br class="sm:hidden"> Schedule</b></a>
                     <a href="/#classOfferings" class="font-semibold inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 lg:px-3 xl:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm transition"><b>Courses<br class="sm:hidden"> Offered</b></a>
                     <a href="/calendar.html" class="font-semibold inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 lg:px-3 xl:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm transition"><b>Weekend<br class="sm:hidden"> Workshop</b></a>
                     <a href="/#contactUs" class="font-semibold inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 lg:px-3 xl:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm transition"><b>Contact<br class="sm:hidden"> Us</b></a>
@@ -107,10 +106,10 @@
                     <!-- Logged-out state -->
                     <div id="authButtons" class="flex items-center gap-2 shrink-0">
                         <button onclick="openAuthModal('login')" class="block text-sm font-medium px-2 sm:px-4 py-2 hover:bg-gray-100 rounded-full whitespace-nowrap"><b>Log In</b></button>
-                        <button onclick="openAuthModal('signup')"
-                           class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 sm:px-6 py-3 rounded-2xl text-sm font-semibold transition whitespace-nowrap">
-                            Sign Up Free
-                        </button>
+                        <a href="#getStarted" onclick="eepTrack('cta_click',{location:'nav'})"
+                           class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-3.5 sm:px-6 py-3 rounded-2xl text-sm font-bold transition whitespace-nowrap">
+                            Free Assessment
+                        </a>
                     </div>
 
                     <!-- Logged-in state -->
@@ -140,7 +139,6 @@
             <!-- Phones/tablets: quick links (the menu above is desktop-only).
                  They wrap onto a second row if they don't fit on one. -->
             <div class="lg:hidden pb-3 flex flex-nowrap gap-1.5 sm:gap-2 text-sm font-semibold">
-                <a href="/#classSchedule" class="font-semibold flex-1 sm:flex-none justify-center inline-flex items-center gap-2 bg-yellow-400 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm sm:shrink-0">Course<br class="sm:hidden"> Schedule</a>
                 <a href="/#classOfferings" class="font-semibold flex-1 sm:flex-none justify-center inline-flex items-center gap-2 bg-yellow-400 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm sm:shrink-0">Courses<br class="sm:hidden"> Offered</a>
                 <a href="/calendar.html" class="font-semibold flex-1 sm:flex-none justify-center inline-flex items-center gap-2 bg-yellow-400 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm sm:shrink-0">Weekend<br class="sm:hidden"> Workshop</a>
                 <a href="/#contactUs" class="font-semibold flex-1 sm:flex-none justify-center inline-flex items-center gap-2 bg-yellow-400 text-blue-900 px-2 max-[380px]:px-1 sm:px-4 text-[13px] max-[380px]:text-[12px] sm:text-sm py-1.5 max-[380px]:py-[7px] sm:py-3 text-center leading-tight rounded-2xl shadow-sm sm:shrink-0">Contact<br class="sm:hidden"> Us</a>
@@ -153,21 +151,70 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                 <div class="space-y-6">
+                    <span class="inline-block bg-yellow-400 text-blue-900 text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full">Grades 3–12 · In person in Pearl River, NY</span>
                     <h1 class="text-4xl sm:text-5xl md:text-4xl lg:text-5xl font-bold leading-[1.1] tracking-tight">
-                        Personalized routes nurturing complete kid development
+                        Tutoring, test prep &amp; enrichment in Pearl River for Grades 3–12
                     </h1>
-
-                    <a href="https://maps.app.goo.gl/tqFRSx3PgnXRtwZW6" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 rounded-2xl px-4 py-2 text-base font-semibold">
-                    <i class="fa-solid fa-location-dot text-yellow-400"></i> Pearl River, NY · next to Retro Fitness
-                </a>
+                    <p class="text-lg text-blue-100 max-w-xl">Small, in-person classes in math, reading &amp; writing, coding, robotics, debate and SAT/AMC prep, taught by real instructors who know your child by name.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#getStarted" onclick="eepTrack('cta_click',{location:'hero'})" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-6 py-3.5 rounded-2xl font-bold shadow-md">Book a free assessment</a>
+                        <a href="tel:+12019087279" onclick="eepTrack('click_call',{location:'hero'})" class="bg-white/10 hover:bg-white/20 px-6 py-3.5 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> (201) 908-7279</a>
+                    </div>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-2xl px-4 py-2 text-base font-semibold">
+                        <i class="fa-solid fa-location-dot text-yellow-400"></i> Pearl River, NY · next to Retro Fitness
+                    </span>
                 </div>
 
-                <div class="relative">
-                    <img src="images/lc_img1.jpg"
-                     alt="Students learning in person at the Excelsior Enrichment Program center in Pearl River, NY"
-                     class="rounded-3xl shadow-2xl w-full object-cover"
-                     onerror="this.style.display='none'">
+                <!-- Short lead form (posts to /api/leads, same as the assessment page) -->
+                <div id="getStarted" class="scroll-mt-32 bg-white text-gray-900 rounded-3xl shadow-2xl p-6 sm:p-8">
+                    <div id="homeFormWrap">
+                        <h2 class="text-xl font-bold mb-1">Book a free assessment, or just say hello</h2>
+                        <p class="text-sm text-gray-500 mb-5">No cost, no obligation. We'll reply to schedule a time.</p>
+                        <form id="homeLeadForm" class="space-y-4" novalidate>
+                            <div>
+                                <label for="hlEmail" class="block text-sm font-medium mb-1">Your Email</label>
+                                <input id="hlEmail" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="200"
+                                       class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                            </div>
+                            <div>
+                                <label for="hlName" class="block text-sm font-medium mb-1">Your Name</label>
+                                <input id="hlName" name="parentName" required autocomplete="name" maxlength="100"
+                                       class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="hlPhone" class="block text-sm font-medium mb-1">Phone <span class="text-gray-400 font-normal">(optional)</span></label>
+                                    <input id="hlPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"
+                                           class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                                </div>
+                                <div>
+                                    <label for="hlGrade" class="block text-sm font-medium mb-1">Grade <span class="text-gray-400 font-normal">(optional)</span></label>
+                                    <select id="hlGrade" name="studentGrade"
+                                            class="w-full border border-gray-300 rounded-xl px-3 py-3 bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+                                        <option value="">Select</option>
+                                        <option value="3">3rd</option><option value="4">4th</option><option value="5">5th</option>
+                                        <option value="6">6th</option><option value="7">7th</option><option value="8">8th</option>
+                                        <option value="9">9th</option><option value="10">10th</option><option value="11">11th</option><option value="12">12th</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="hlNote" class="block text-sm font-medium mb-1">Quick Note <span class="text-gray-400 font-normal">(optional)</span></label>
+                                <textarea id="hlNote" name="message" rows="3" maxlength="1000" placeholder="Anything you'd like us to know, or a question"
+                                          class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 resize-y"></textarea>
+                            </div>
+                            <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                            <p id="hlError" class="hidden text-sm text-red-600" role="alert"></p>
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-3.5 rounded-2xl font-bold">Send my request</button>
+                            <p class="text-xs text-gray-400 text-center">By submitting, you agree we may contact you about your request. See our <a href="/privacy.html" class="underline">privacy policy</a>.</p>
+                        </form>
+                    </div>
+                    <div id="homeFormThanks" class="hidden text-center py-6" tabindex="-1">
+                        <div class="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-check text-2xl"></i></div>
+                        <h2 class="text-xl font-bold mb-2">Thanks! We got your request.</h2>
+                        <p class="text-gray-600 mb-5">We'll be in touch shortly to set up a time. Can't wait? Give us a call.</p>
+                        <a href="tel:+12019087279" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> (201) 908-7279</a>
+                    </div>
                 </div>
             </div>
 
@@ -205,54 +252,35 @@
         </div>
     </section>
 
-    <!-- Class Schedule (full weekly schedule; see schedule.js) -->
-    <section id="classSchedule" class="py-12 bg-white border-b">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-6">
-                <h2 class="text-3xl font-semibold">Course Schedule</h2>
-                <p class="text-gray-600 mt-2">In-person courses at our learning center in Pearl River, NY.</p>
-            </div>
+    <!-- Trust strip -->
+    <section class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div class="flex items-center gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-yellow-100 text-blue-900 flex items-center justify-center"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span><span><b class="block">AMC 8 test site</b><span class="text-gray-600">Approved AMC Competition Manager</span></span></div>
+            <div class="flex items-center gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-yellow-100 text-blue-900 flex items-center justify-center"><i class="fa-solid fa-users" aria-hidden="true"></i></span><span><b class="block">Small classes</b><span class="text-gray-600">In person, with real instructors</span></span></div>
+            <div class="flex items-center gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-yellow-100 text-blue-900 flex items-center justify-center"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span><b class="block">Grades 3–12</b><span class="text-gray-600">After school, weekends &amp; summer</span></span></div>
+            <div class="flex items-center gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-yellow-100 text-blue-900 flex items-center justify-center"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span><b class="block">Pearl River, NY</b><span class="text-gray-600">Next to Retro Fitness</span></span></div>
+        </div>
+    </section>
 
-            <!-- Grade filter -->
-            <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2 mb-6 overflow-x-auto" role="group" aria-label="Filter by grade">
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wide text-gray-500 w-12 sm:w-14 shrink-0">Grade</span>
-                <button type="button" class="bandbtn px-2 max-[380px]:px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[13px] max-[380px]:text-[12px] sm:text-sm font-semibold border whitespace-nowrap bg-white text-gray-800 border-gray-300" data-band="" aria-pressed="true">All</button>
-                <div id="bandButtons" class="contents"></div>
+    <!-- Why EEP + photos -->
+    <section id="whyEEP" class="py-16 bg-gray-50 scroll-mt-32">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+                <span class="text-sm font-bold uppercase tracking-wide text-blue-600">Why EEP</span>
+                <h2 class="text-3xl font-semibold mt-2 mb-4">A neighborhood learning center that knows your child</h2>
+                <p class="text-gray-600 mb-6">We built EEP around one idea: kids learn best when they feel seen, are challenged at the right level, and are curious about what they're studying.</p>
+                <ul class="space-y-4">
+                    <li class="flex gap-3"><i class="fa-solid fa-circle-check text-blue-600 mt-1" aria-hidden="true"></i><span><b>Real instructors, in person.</b> Face-to-face teaching, not pre-recorded videos. Lessons adapt to how your child learns.</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-circle-check text-blue-600 mt-1" aria-hidden="true"></i><span><b>Small classes.</b> Small enough that no one gets lost, and progress is tracked.</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-circle-check text-blue-600 mt-1" aria-hidden="true"></i><span><b>An official AMC 8 test site.</b> EEP is an approved AMC Competition Manager, so students can train and compete right here.</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-circle-check text-blue-600 mt-1" aria-hidden="true"></i><span><b>Part of the community.</b> Welcomed to Pearl River by the Town of Orangetown at our grand opening.</span></li>
+                </ul>
+                <a href="#getStarted" onclick="eepTrack('cta_click',{location:'why_eep'})" class="inline-block mt-8 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-semibold">Book a free assessment</a>
             </div>
-
-            <!-- Weekly grid. On phones it is scaled down to fit the screen like a picture; pinch to zoom. -->
-            <div id="schedFrame" class="sched-frame bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-            <div id="schedInner" class="sched-inner">
-                <table class="sched w-full text-sm table-fixed">
-                    <thead>
-                        <tr>
-                            <th class="w-28 px-4 py-3 text-left font-semibold">Time</th>
-                            <th class="px-3 py-3 text-left font-semibold" data-daycol="1">Monday</th>
-                            <th class="px-3 py-3 text-left font-semibold" data-daycol="2">Tuesday</th>
-                            <th class="px-3 py-3 text-left font-semibold" data-daycol="3">Wednesday</th>
-                            <th class="px-3 py-3 text-left font-semibold" data-daycol="4">Thursday</th>
-                            <th class="px-3 py-3 text-left font-semibold" data-daycol="5">Friday</th>
-                        </tr>
-                    </thead>
-                    <tbody id="gridBody"></tbody>
-                </table>
-            </div>
-            </div>
-            <p id="schedHint" class="md:hidden text-xs text-gray-500 mt-2 text-center">Pinch the schedule to zoom in</p>
-
-            <p class="text-sm text-gray-500 mt-6">Schedule subject to change. Not sure which class fits? A free assessment helps us recommend the right starting point.</p>
-
-            <div class="mt-8 bg-blue-600 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:items-start gap-4">
-                <div>
-                    <h2 class="text-xl sm:text-2xl font-bold">Find the right class for your child</h2>
-                    <p class="text-blue-100">Book a free academic assessment, call us at (201) 908-7279, visit us in person, or send us a quick message.</p>
-                </div>
-                <div class="flex flex-wrap gap-3">
-                    <a href="/assessment.html?utm_source=home&utm_medium=site" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-6 py-3 rounded-2xl font-bold">Get a free assessment</a>
-                    <a href="tel:+12019087279" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> Call</a>
-                    <a href="https://maps.app.goo.gl/tqFRSx3PgnXRtwZW6" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-location-dot mr-1"></i> Visit in Person</a>
-                    <a href="#contactUs" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-envelope mr-1"></i> Quick Message</a>
-                </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="images/eep-classroom.jpg" alt="The EEP classroom in Pearl River with colorful round tables" loading="lazy" class="col-span-2 w-full aspect-[16/7] object-cover rounded-3xl shadow-sm">
+                <img src="images/eep-ribbon-cutting.jpg" alt="Ribbon cutting at the EEP grand opening" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-3xl shadow-sm">
+                <img src="images/eep-town-recognition.jpg" alt="EEP receiving a certificate of recognition from the Town of Orangetown" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-3xl shadow-sm">
             </div>
         </div>
     </section>
@@ -275,19 +303,75 @@
         </div>
     </section>
 
-    <!-- Same class tiles, priced per session for 6 / 10 / 20 session packages (built from schedule.js) -->
+    <!-- Courses offered: generic course cards (no grades, prices or packages). Static markup; edit here. -->
     <section id="classOfferings" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <h2 class="text-3xl font-semibold">Courses Offered</h2>
-            <p class="text-gray-500 text-sm mt-1">The same courses, priced per 1-hour session. Prices are per student. Choose a package of 6, 10 or 20 sessions: save 5% on 10 sessions and 10% on 20 sessions.</p>
+            <p class="text-gray-500 text-sm mt-1">In-person courses at our learning center in Pearl River, NY. Not sure which fits? Book a free assessment and we'll recommend the right starting point.</p>
 
-            <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2 mt-6 overflow-x-auto" role="group" aria-label="Filter classes by grade">
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wide text-gray-500 w-12 sm:w-14 shrink-0">Grade</span>
-                <button type="button" class="sessbtn px-2 max-[380px]:px-1.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[13px] max-[380px]:text-[12px] sm:text-sm font-semibold border whitespace-nowrap bg-white text-gray-800 border-gray-300" data-band="" aria-pressed="true">All</button>
-                <div id="sessBandButtons" class="contents"></div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-homework-help.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">After-school Homework Help</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">A calm, supervised afternoon to finish homework, review lessons and build good study habits.</p>
+                    </div>
+                </div>
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-math-amc.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">Math &amp; AMC Prep</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">Strong foundations, problem solving, and competition math for the AMC 8 and AMC 10.</p>
+                    </div>
+                </div>
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-reading-writing.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">Reading &amp; Writing</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">Reading comprehension, vocabulary, and clear, confident writing.</p>
+                    </div>
+                </div>
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-coding.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">Coding</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">From Scratch to Python and real projects, at the right pace for each student.</p>
+                    </div>
+                </div>
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-robotics-science.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">Robotics &amp; Science</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">Hands-on building, experiments and engineering challenges.</p>
+                    </div>
+                </div>
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-debate-speaking.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">Debate &amp; Public Speaking</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">Think on your feet, argue clearly and present with confidence.</p>
+                    </div>
+                </div>
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-test-prep.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">Test Prep</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">SAT/ACT and school exam prep with a plan that fits your timeline.</p>
+                    </div>
+                </div>
+                <div class="class-card bg-white border border-gray-100 rounded-3xl overflow-hidden flex flex-col">
+                    <img src="images/courses/course-art.svg" alt="" loading="lazy" class="w-full aspect-[5/3] object-cover">
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold leading-tight">Art</h3>
+                        <p class="text-sm text-gray-600 mt-1.5">Drawing, color and creative projects that build imagination.</p>
+                    </div>
+                </div>
             </div>
 
-            <div id="sessionTiles" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6"></div>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="#getStarted" onclick="eepTrack('cta_click',{location:'courses'})" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 px-6 py-3 rounded-2xl font-bold">Book a free assessment</a>
+                <a href="#contactUs" class="bg-gray-100 hover:bg-gray-200 text-gray-900 px-6 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-envelope mr-1"></i> Quick Message</a>
+            </div>
         </div>
     </section>
 
@@ -314,6 +398,46 @@
             <div id="noClasses" class="hidden text-center text-gray-400 py-10">
                 <i class="fa-solid fa-magnifying-glass text-3xl mb-3"></i>
                 <p>No classes match your filters yet. Try adjusting them!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 scroll-mt-32">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-8">
+                <span class="text-sm font-bold uppercase tracking-wide text-blue-600">FAQ</span>
+                <h2 class="text-3xl font-semibold mt-2">Questions parents ask</h2>
+            </div>
+            <div class="space-y-3">
+                <details class="bg-gray-50 rounded-2xl p-5" open>
+                    <summary class="font-semibold cursor-pointer">Is the assessment really free?</summary>
+                    <p class="text-gray-600 mt-2 text-sm">Yes. There's no cost and no obligation to sign up for anything afterwards.</p>
+                </details>
+                <details class="bg-gray-50 rounded-2xl p-5">
+                    <summary class="font-semibold cursor-pointer">What happens during the assessment?</summary>
+                    <p class="text-gray-600 mt-2 text-sm">Your child does a skills check in the subject you choose, and we talk with you about your child's goals. Afterwards we share a recommendation for next steps.</p>
+                </details>
+                <details class="bg-gray-50 rounded-2xl p-5">
+                    <summary class="font-semibold cursor-pointer">What grades do you serve?</summary>
+                    <p class="text-gray-600 mt-2 text-sm">Students in grades 3 through 12, whether they're catching up, keeping pace, or ready for a challenge.</p>
+                </details>
+                <details class="bg-gray-50 rounded-2xl p-5">
+                    <summary class="font-semibold cursor-pointer">Where are classes held?</summary>
+                    <p class="text-gray-600 mt-2 text-sm">In person at our learning center at 100 N Middletown Rd, Suite C, Pearl River, NY, right next to Retro Fitness.</p>
+                </details>
+                <details class="bg-gray-50 rounded-2xl p-5">
+                    <summary class="font-semibold cursor-pointer">Can my child take the AMC 8 at EEP?</summary>
+                    <p class="text-gray-600 mt-2 text-sm">Yes. EEP is an approved AMC Competition Manager, so students can take the AMC 8 at our center. We also run AMC 8 and AMC 10 prep classes.</p>
+                </details>
+                <details class="bg-gray-50 rounded-2xl p-5">
+                    <summary class="font-semibold cursor-pointer">How do I enroll?</summary>
+                    <p class="text-gray-600 mt-2 text-sm">Book a free assessment and we'll recommend classes that fit. You can also create a free account, browse classes and click "Enroll" on any class with open spots, or just call us at (201) 908-7279.</p>
+                </details>
+                <details class="bg-gray-50 rounded-2xl p-5">
+                    <summary class="font-semibold cursor-pointer">When are you open?</summary>
+                    <p class="text-gray-600 mt-2 text-sm">9:00 AM – 8:00 PM, every day.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -345,7 +469,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 py-16">
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-28 lg:pb-16">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-5 gap-10">
                 <div>
@@ -365,7 +489,6 @@
                     <ul class="space-y-2 text-sm">
                         <li><a href="#classOfferings" class="hover:text-white">All Classes</a></li>
                         <li><a href="/calendar.html" class="hover:text-white">Workshop Calendar</a></li>
-                        <li><a href="/#classSchedule" class="hover:text-white">Course Schedule</a></li>
                     </ul>
                 </div>
                 <div>
@@ -672,6 +795,71 @@
     <!-- Toast notification -->
     <div id="toast" class="toast hidden fixed bottom-6 right-6 bg-gray-900 text-white px-6 py-4 rounded-2xl shadow-xl z-[200] text-sm"></div>
 
+    <!-- Phones: bar with Call + Free assessment, shown once the hero form scrolls away -->
+    <div id="homeStickyCta" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur border-t px-4 pt-3 pb-3 translate-y-full transition-transform duration-200">
+        <div class="flex gap-3">
+            <a href="tel:+12019087279" onclick="eepTrack('click_call',{location:'sticky'})" class="flex-1 text-center bg-gray-100 text-gray-900 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> Call</a>
+            <a href="#getStarted" onclick="eepTrack('cta_click',{location:'sticky'})" class="flex-[2] text-center bg-yellow-400 text-blue-900 py-3 rounded-2xl font-bold">Book a free assessment</a>
+        </div>
+    </div>
+
+    <script>
+    // Analytics helper (GA4); safe if gtag is blocked.
+    window.eepTrack = function(name, params){ try { if (window.gtag) gtag('event', name, params || {}); } catch(e){} };
+
+    // Show the phone sticky bar once the hero form is off screen.
+    (function(){
+      var bar = document.getElementById('homeStickyCta'), target = document.getElementById('getStarted');
+      if (!bar || !target || !window.IntersectionObserver) return;
+      new IntersectionObserver(function(entries){
+        bar.classList.toggle('translate-y-full', entries[0].isIntersecting || entries[0].boundingClientRect.top > 0);
+      }).observe(target);
+    })();
+
+    // Home page lead form -> /api/leads (same endpoint as /assessment.html).
+    (function(){
+      var form = document.getElementById('homeLeadForm');
+      if (!form) return;
+      var err = document.getElementById('hlError');
+      var btn = form.querySelector('button[type=submit]');
+      var q = new URLSearchParams(location.search);
+      var started = false;
+      form.addEventListener('input', function(){ if (!started) { started = true; eepTrack('form_start', { form: 'home_hero' }); } });
+      function showError(msg, field){ err.textContent = msg; err.classList.remove('hidden'); if (field) field.focus(); }
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        err.classList.add('hidden');
+        var f = {
+          email: form.email.value.trim(),
+          parentName: form.parentName.value.trim(),
+          phone: form.phone.value.trim(),
+          studentGrade: form.studentGrade.value,
+          childName: '',
+          message: form.message.value.trim(),
+          interests: [],
+          website: form.website.value,
+          utmSource: q.get('utm_source') || 'website',
+          utmMedium: q.get('utm_medium') || 'home_form',
+          utmCampaign: q.get('utm_campaign') || 'home_page',
+          qrCode: q.get('qr') || ''
+        };
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return showError('Please enter a valid email address.', form.email);
+        if (!f.parentName) return showError('Please enter your name.', form.parentName);
+        var digits = f.phone.replace(/\D/g, '');
+        if (digits && (digits.length < 10 || digits.length > 15)) return showError('Please enter a valid phone number, or leave it blank.', form.phone);
+        btn.disabled = true; btn.textContent = 'Sending…';
+        fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) })
+          .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(b){ if (!r.ok) throw new Error(b.error || 'Something went wrong.'); return b; }); })
+          .then(function(){
+            eepTrack('generate_lead', { form: 'home_hero', student_grade: f.studentGrade || '(none)' });
+            document.getElementById('homeFormWrap').classList.add('hidden');
+            var t = document.getElementById('homeFormThanks'); t.classList.remove('hidden'); t.focus({ preventScroll: true });
+          })
+          .catch(function(e){ showError((e && e.message ? e.message : 'Something went wrong.') + ' You can also call us at (201) 908-7279.'); })
+          .finally(function(){ btn.disabled = false; btn.textContent = 'Send my request'; });
+      });
+    })();
+    </script>
     <script src="app.js"></script>
     <script src="course-info.js"></script>
     <script src="schedule.js"></script>

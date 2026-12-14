@@ -1,21 +1,26 @@
 /* Class Schedule colours, used by the home page. */
-/* Grade-band colours (also used by the filter buttons) */
-.band-afterschool { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
-.band-elementary  { background:#dbeafe; color:#1e40af; border-color:#93c5fd; }
-.band-middle      { background:#ede9fe; color:#5b21b6; border-color:#c4b5fd; }
-.band-high        { background:#dcfce7; color:#166534; border-color:#86efac; }
-.slot { border-left-width:4px; }
-.slot.dim { opacity:.18; }
-.bandbtn[aria-pressed="true"], .tilebtn[aria-pressed="true"], .sessbtn[aria-pressed="true"], .fmtbtn[aria-pressed="true"] { box-shadow:0 0 0 2px #1e3a8a inset; }
+/* Grade-band colours (also used by the filter buttons and course tiles).
+   Soft tinted chips with a coloured dot; --dot is the band's accent colour. */
+.band-afterschool { background:#fff7ed; color:#9a3412; border-color:#fed7aa; --dot:#f97316; }
+.band-elementary  { background:#ecfeff; color:#155e75; border-color:#a5f3fc; --dot:#06b6d4; }
+.band-middle      { background:#f5f3ff; color:#5b21b6; border-color:#ddd6fe; --dot:#8b5cf6; }
+.band-high        { background:#fff1f2; color:#9f1239; border-color:#fecdd3; --dot:#f43f5e; }
+.slot { position:relative; border:1px solid; border-color:inherit; border-radius:14px; padding:.6rem .75rem .6rem 1.7rem; transition:opacity .2s, transform .2s; }
+.slot.band-afterschool { border-color:#fed7aa; } .slot.band-elementary { border-color:#a5f3fc; }
+.slot.band-middle { border-color:#ddd6fe; } .slot.band-high { border-color:#fecdd3; }
+.slot::before { content:''; position:absolute; left:.75rem; top:1rem; width:.5rem; height:.5rem; border-radius:999px; background:var(--dot); }
+.slot:hover { transform:translateY(-1px); }
+.slot.dim { opacity:.15; }
+.bandbtn[aria-pressed="true"], .tilebtn[aria-pressed="true"], .sessbtn[aria-pressed="true"], .fmtbtn[aria-pressed="true"] { box-shadow:0 0 0 2px #0f172a inset; }
 
-/* Schedule table: plain light-gray headers and white cells holding the coloured
-   grade-band blocks (.slot.band-*, defined above). Desktop/tablet grid = .sched;
-   on phones it is scaled to fit (.sched-frame). */
+/* Schedule table: dark slate header, white rows, grade group in the first column.
+   Desktop/tablet grid = .sched; on phones it is scaled to fit (.sched-frame). */
 .sched { border-collapse: separate; border-spacing: 0; }
-.sched thead th { background:#f9fafb; color:#4b5563; }
-.sched thead th.is-today { color:#1d4ed8; }
-.sched tbody td { background:#fff; border-top:1px solid #f1f5f9; }
-.sched tbody td:first-child { color:#374151; font-weight:600; }
+.sched thead th { background:#0f172a; color:#cbd5e1; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+.sched thead th.is-today { color:#facc15; }
+.sched tbody td { background:#fff; border-top:1px solid #eef2f7; }
+.sched tbody td.is-today { background:#fefce8; }
+.sched tbody td:first-child { background:#f8fafc; color:#0f172a; font-weight:700; font-size:13px; line-height:1.3; }
 .sched tbody tr:first-child td { border-top:0; }
 /* Phones: the weekly grid is scaled down to fit (see fit() in schedule.js); pinch to zoom. */
 .sched-frame.is-pic { touch-action: pan-x pan-y; }
