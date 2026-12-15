@@ -155,17 +155,14 @@ router.get('/me', requireAuth, (req, res) => {
   res.json({ bookings: enriched });
 });
 
-// DELETE /api/bookings/:id — cancel a booking (owner or admin)
-router.delete('/:id', requireAuth, (req, res) => {
+// DELETE /api/bookings/:id — cancel a booking (admin only; parents can't
+// cancel themselves, they contact the center)
+router.delete('/:id', requireAdmin, (req, res) => {
   const bookings = readTable('bookings');
   const idx = bookings.findIndex(b => b.id === parseInt(req.params.id, 10));
   if (idx === -1) return res.status(404).json({ error: 'Booking not found.' });
 
   const booking = bookings[idx];
-  if (booking.userId !== req.user.id && req.user.role !== 'admin') {
-    return res.status(403).json({ error: 'You can only cancel your own bookings.' });
-  }
-
   booking.status = 'cancelled';
   bookings[idx] = booking;
   writeTable('bookings', bookings);

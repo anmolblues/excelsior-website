@@ -616,7 +616,8 @@ document.getElementById('bookingForm').addEventListener('submit', async (e) => {
 // registrations (routes/events.js). These live in two separate tables
 // (see db.js), so this pulls both and renders them as two sections.
 
-function bookingRow(title, sub, scheduleLine, cancelled, onCancel) {
+// Read-only: parents can't cancel here; changes go through the center.
+function bookingRow(title, sub, scheduleLine, cancelled) {
   const row = document.createElement('div');
   row.className = 'border border-gray-100 rounded-2xl p-4 flex justify-between items-center gap-4';
   row.innerHTML = `
@@ -627,13 +628,6 @@ function bookingRow(title, sub, scheduleLine, cancelled, onCancel) {
       ${cancelled ? '<div class="text-xs text-red-500 mt-1">Cancelled</div>' : ''}
     </div>
   `;
-  if (!cancelled) {
-    const btn = document.createElement('button');
-    btn.className = 'text-sm text-red-600 hover:underline whitespace-nowrap';
-    btn.textContent = 'Cancel';
-    btn.onclick = onCancel;
-    row.appendChild(btn);
-  }
   return row;
 }
 
@@ -668,8 +662,7 @@ async function openBookingsModal() {
           b.class ? b.class.title : 'Class',
           `Student: ${b.studentName}${b.studentGrade ? ', ' + b.studentGrade : ''}${b.studentAge ? ', age ' + b.studentAge : ''}`,
           b.class ? b.class.schedule : '',
-          b.status === 'cancelled',
-          () => cancelBooking(b.id)
+          b.status === 'cancelled'
         ));
       });
     }
@@ -685,8 +678,7 @@ async function openBookingsModal() {
           r.eventName + statusNote,
           `Student: ${r.studentName}, grade ${r.studentGrade}${r.studentAge ? ', age ' + r.studentAge : ''}`,
           r.eventDate,
-          r.status === 'cancelled',
-          () => cancelEventRegistration(r.id)
+          r.status === 'cancelled'
         ));
       });
     }
@@ -695,28 +687,6 @@ async function openBookingsModal() {
   }
 }
 
-async function cancelBooking(id) {
-  if (!confirm('Cancel this booking?')) return;
-  try {
-    await api(`/bookings/${id}`, { method: 'DELETE' });
-    showToast('Booking cancelled.');
-    openBookingsModal();
-    loadClasses();
-  } catch (err) {
-    showToast(err.message, true);
-  }
-}
-
-async function cancelEventRegistration(id) {
-  if (!confirm('Cancel this registration?')) return;
-  try {
-    await api(`/events/registrations/${id}`, { method: 'DELETE' });
-    showToast('Registration cancelled.');
-    openBookingsModal();
-  } catch (err) {
-    showToast(err.message, true);
-  }
-}
 
 // ---------- My Students ----------
 // A parent's saved children (routes/students.js) — just the reusable

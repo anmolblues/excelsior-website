@@ -362,16 +362,13 @@ router.get('/registrations', requireAdmin, (req, res) => {
 });
 
 // DELETE /api/events/registrations/:id — cancel a registration (owner or admin)
-router.delete('/registrations/:id', requireAuth, (req, res) => {
+// Admin only: parents can't cancel themselves, they contact the center.
+router.delete('/registrations/:id', requireAdmin, (req, res) => {
   const registrations = readTable('eventRegistrations');
   const idx = registrations.findIndex((r) => r.id === parseInt(req.params.id, 10));
   if (idx === -1) return res.status(404).json({ error: 'Registration not found.' });
 
   const registration = registrations[idx];
-  if (registration.userId !== req.user.id && req.user.role !== 'admin') {
-    return res.status(403).json({ error: 'You can only cancel your own registrations.' });
-  }
-
   registration.status = 'cancelled';
   registrations[idx] = registration;
   writeTable('eventRegistrations', registrations);
