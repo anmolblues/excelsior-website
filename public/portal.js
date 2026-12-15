@@ -13,9 +13,9 @@ let previewMode = false;
 let kidsCache = [];
 let scheduleCache = null; // { studentId, data }
 
-// Class Dates panel: 'calendar' or 'list' (remembered in this browser)
-let datesView = 'calendar';
-try { datesView = localStorage.getItem('eepDatesView') || 'calendar'; } catch (e) {}
+// Class Dates panel: 'list' (default) or 'calendar' (remembered in this browser)
+let datesView = 'list';
+try { datesView = localStorage.getItem('eepDatesView') || 'list'; } catch (e) {}
 let calMonth = null;      // first day of the month shown in the calendar (Date)
 let calSelected = null;   // sessionId currently open (list view)
 let calSelectedDate = null; // date currently open (calendar view)
