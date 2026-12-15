@@ -20,6 +20,13 @@
         body { font-family: 'Inter', sans-serif; }
         .hero-bg { background: linear-gradient(135deg, #2047bb 0%, #241d95 100%); }
         .date-row.selected { background: #eff6ff; border-color: #2047bb; }
+        /* Attendance calendar */
+        .att-day { min-height: 52px; }
+        .att-day.has { cursor: pointer; }
+        .att-day.has:hover { background: #f8fafc; }
+        .att-day.sel { box-shadow: inset 0 0 0 2px #2047bb; background: #eff6ff; }
+        .att-day.today .att-num { background: #facc15; color: #1e3a8a; border-radius: 999px; padding: 0 6px; }
+        .view-btn[aria-pressed="true"] { background: #2047bb; color: #fff; }
         .schedule-scroll { scrollbar-width: thin; }
         .schedule-scroll::-webkit-scrollbar { width: 6px; }
         .schedule-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -184,11 +191,18 @@
             <div class="grid lg:grid-cols-5 gap-6 items-start">
                 <!-- Dates list -->
                 <div id="datesPanel" class="lg:col-span-2 bg-white rounded-3xl shadow overflow-hidden">
-                    <div class="px-5 py-4 border-b flex items-center justify-between">
-                        <h2 class="font-semibold">Class Dates</h2>
-                        <span id="datesCount" class="text-xs text-gray-400"></span>
+                    <div class="px-5 py-4 border-b flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h2 class="font-semibold">Class Dates</h2>
+                            <span id="datesCount" class="text-xs text-gray-400"></span>
+                        </div>
+                        <div class="flex bg-gray-100 rounded-xl p-1 text-xs font-semibold shrink-0" role="group" aria-label="View">
+                            <button type="button" class="view-btn px-3 py-1.5 rounded-lg" data-view="calendar" aria-pressed="true"><i class="fa-regular fa-calendar mr-1"></i>Calendar</button>
+                            <button type="button" class="view-btn px-3 py-1.5 rounded-lg" data-view="list" aria-pressed="false"><i class="fa-solid fa-list mr-1"></i>List</button>
+                        </div>
                     </div>
-                    <div id="datesList" class="relative schedule-scroll max-h-[60vh] overflow-y-auto divide-y"></div>
+                    <div id="datesCal" class="p-4"></div>
+                    <div id="datesList" class="hidden relative schedule-scroll max-h-[60vh] overflow-y-auto divide-y"></div>
                     <div id="datesEmpty" class="hidden p-8 text-center text-sm text-gray-500">
                         <i class="fa-regular fa-calendar text-3xl text-blue-200 mb-2"></i>
                         <p>No class dates scheduled yet.</p>

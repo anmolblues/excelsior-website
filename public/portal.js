@@ -13,6 +13,12 @@ let previewMode = false;
 let kidsCache = [];
 let scheduleCache = null; // { studentId, data }
 
+// Class Dates panel: 'calendar' or 'list' (remembered in this browser)
+let datesView = 'calendar';
+try { datesView = localStorage.getItem('eepDatesView') || 'calendar'; } catch (e) {}
+let calMonth = null;      // first day of the month shown in the calendar (Date)
+let calSelected = null;   // sessionId currently open
+
 // ---------- helpers ----------
 
 function showToast(message, isError = false) {
@@ -315,6 +321,13 @@ async function renderKid(studentId, sessionId) {
   document.querySelectorAll('.date-row').forEach((r) =>
     r.classList.toggle('selected', Number(r.dataset.session) === sessionId)
   );
+  calSelected = sessionId || null;
+  if (sessionId) {
+    const s = data.sessions.find((x) => x.sessionId === sessionId);
+    if (s) { const [y, m] = s.date.split('-').map(Number); calMonth = new Date(y, m - 1, 1); }
+  }
+  applyDatesView();
+  renderAttendanceCalendar();
 
   // On phones the list and detail stack; when a date is open show only the detail.
   const datesPanel = document.getElementById('datesPanel');
@@ -329,6 +342,8 @@ async function renderKid(studentId, sessionId) {
 }
 
 function renderDatesList() {
+  calMonth = null; // pick the starting month afresh for this child
+  renderAttendanceCalendar();
   const { data, studentId } = scheduleCache;
   const list = document.getElementById('datesList');
   const sessions = data.sessions;
@@ -361,6 +376,102 @@ function renderDatesList() {
     // show one full past row above the next upcoming date
     list.scrollTop = Math.max(0, firstUpcoming.previousElementSibling.offsetTop);
   }
+}
+
+// ---------- Class Dates: calendar view ----------
+
+function applyDatesView() {
+  const hasDates = scheduleCache && scheduleCache.data.sessions.length > 0;
+  document.getElementById('datesCal').classList.toggle('hidden', datesView !== 'calendar' || !hasDates);
+  document.getElementById('datesList').classList.toggle('hidden', datesView !== 'list' || !hasDates);
+  document.querySelectorAll('.view-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === datesView)));
+}
+
+document.querySelectorAll('.view-btn').forEach((b) => {
+  b.addEventListener('click', () => {
+    datesView = b.dataset.view;
+    try { localStorage.setItem('eepDatesView', datesView); } catch (e) {}
+    applyDatesView();
+    if (datesView === 'calendar') renderAttendanceCalendar();
+  });
+});
+
+const CAL_ICON = {
+  attended: '<i class="fa-solid fa-circle-check text-green-600"></i>',
+  absent: '<i class="fa-solid fa-circle-xmark text-red-500"></i>',
+  upcoming: '<i class="fa-regular fa-circle text-gray-400"></i>',
+};
+
+function renderAttendanceCalendar() {
+  const host = document.getElementById('datesCal');
+  if (!host || !scheduleCache) return;
+  const { data, studentId } = scheduleCache;
+  const sessions = data.sessions;
+  if (!sessions.length) { host.innerHTML = ''; return; }
+
+  // Starting month: the open date's month, else this month if it has dates,
+  // else the month of the next upcoming date (or the last date).
+  if (!calMonth) {
+    const ym = (iso) => iso.slice(0, 7);
+    const pick = sessions.some((s) => ym(s.date) === ym(data.today))
+      ? data.today
+      : ((sessions.find((s) => s.date >= data.today) || sessions[sessions.length - 1]).date);
+    const [y, m] = pick.split('-').map(Number);
+    calMonth = new Date(y, m - 1, 1);
+  }
+
+  const byDate = new Map();
+  sessions.forEach((s) => { if (!byDate.has(s.date)) byDate.set(s.date, []); byDate.get(s.date).push(s); });
+
+  const year = calMonth.getFullYear(), month = calMonth.getMonth();
+  const first = new Date(year, month, 1).getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  const pad = (n) => String(n).padStart(2, '0');
+  const firstIso = `${year}-${pad(month + 1)}-01`, lastIso = `${year}-${pad(month + 1)}-${pad(days)}`;
+  const hasPrev = sessions.some((s) => s.date < firstIso);
+  const hasNext = sessions.some((s) => s.date > lastIso);
+
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += '<div></div>';
+  for (let d = 1; d <= days; d++) {
+    const iso = `${year}-${pad(month + 1)}-${pad(d)}`;
+    const list = byDate.get(iso) || [];
+    const sel = list.some((s) => s.sessionId === calSelected);
+    const title = list.map((s) => `${s.classTitle}${s.startTime ? ' · ' + timeRange(s) : ''} — ${s.status === 'attended' ? 'Attended' : s.status === 'absent' ? 'Absent' : 'Not started yet'}`).join('\n');
+    cells += `<div class="att-day rounded-xl border ${list.length ? 'has border-gray-200' : 'border-transparent'} ${sel ? 'sel' : ''} ${iso === data.today ? 'today' : ''} p-1 flex flex-col items-center"
+                  ${list.length ? `data-session="${list[0].sessionId}" title="${escapeHtml(title)}" role="button" tabindex="0"` : ''}>
+        <span class="att-num text-[11px] ${list.length ? 'font-semibold text-gray-700' : 'text-gray-300'}">${d}</span>
+        <span class="flex flex-wrap justify-center gap-0.5 mt-0.5 text-base leading-none">
+          ${list.slice(0, 3).map((s) => `<span data-session="${s.sessionId}">${CAL_ICON[s.status]}</span>`).join('')}
+        </span>
+      </div>`;
+  }
+
+  host.innerHTML = `
+    <div class="flex items-center justify-between mb-3">
+      <button type="button" data-nav="-1" ${hasPrev ? '' : 'disabled'} class="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-30" aria-label="Previous month"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+      <p class="font-semibold">${calMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
+      <button type="button" data-nav="1" ${hasNext ? '' : 'disabled'} class="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-30" aria-label="Next month"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+    </div>
+    <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-gray-400 mb-1">
+      ${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x) => `<div>${x}</div>`).join('')}
+    </div>
+    <div class="grid grid-cols-7 gap-1">${cells}</div>
+    <p class="text-xs text-gray-400 mt-3">Tap a date to see that day's report.</p>`;
+
+  host.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
+    calMonth = new Date(year, month + Number(b.dataset.nav), 1);
+    renderAttendanceCalendar();
+  }));
+  host.querySelectorAll('.att-day.has').forEach((cell) => {
+    const open = (ev) => {
+      const icon = ev.target.closest('[data-session]');
+      const id = icon && icon !== cell ? icon.dataset.session : cell.dataset.session; // a specific class on a 2-class day
+      location.hash = `kid/${studentId}/${id}`;
+    };
+    cell.addEventListener('click', open);
+    cell.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(ev); } });
+  });
 }
 
 // ---------- one date: report ----------
