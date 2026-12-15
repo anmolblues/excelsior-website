@@ -61,6 +61,8 @@ function updateAuthUI() {
   }
   // Let the home-page tiles show or hide prices (schedule.js)
   if (window.eepAuthChanged) window.eepAuthChanged();
+  // Home page: swap the free-assessment form for a welcome card (index.html)
+  if (window.eepHomeFormAuth) window.eepHomeFormAuth(currentUser);
 }
 
 function toggleAccountDropdown() {

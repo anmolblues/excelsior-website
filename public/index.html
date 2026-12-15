@@ -147,6 +147,25 @@
 
                 <!-- Short lead form (posts to /api/leads, same as the assessment page) -->
                 <div id="getStarted" class="scroll-mt-32 bg-white text-gray-900 rounded-3xl shadow-2xl p-6 sm:p-8">
+                    <!-- Logged-in parents see this instead of the free-assessment form -->
+                    <div id="homeWelcome" class="hidden">
+                        <h2 class="text-xl font-bold mb-1">Welcome back, <span id="homeWelcomeName"></span>!</h2>
+                        <p class="text-sm text-gray-500 mb-5">Everything for your family is in one place.</p>
+                        <div class="space-y-3">
+                            <a href="/portal.html" class="flex items-center justify-between w-full bg-blue-600 hover:bg-blue-700 text-white px-5 py-3.5 rounded-2xl font-bold">
+                                <span><i class="fa-solid fa-house-user mr-2"></i>Parent Portal</span><i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <button type="button" onclick="openBookingsModal()" class="flex items-center justify-between w-full bg-gray-100 hover:bg-gray-200 text-gray-900 px-5 py-3.5 rounded-2xl font-semibold">
+                                <span><i class="fa-solid fa-calendar-check mr-2 text-blue-600"></i>My Bookings</span><i class="fa-solid fa-arrow-right text-gray-400"></i>
+                            </button>
+                            <a href="/calendar.html" class="flex items-center justify-between w-full bg-gray-100 hover:bg-gray-200 text-gray-900 px-5 py-3.5 rounded-2xl font-semibold">
+                                <span><i class="fa-solid fa-calendar-days mr-2 text-blue-600"></i>Workshop Calendar</span><i class="fa-solid fa-arrow-right text-gray-400"></i>
+                            </a>
+                        </div>
+                        <button type="button" id="homeShowForm" class="mt-5 text-sm text-blue-600 hover:underline font-medium">
+                            <i class="fa-solid fa-plus mr-1"></i>Book a free assessment for another child
+                        </button>
+                    </div>
                     <div id="homeFormWrap">
                         <h2 class="text-xl font-bold mb-1">Book a FREE ASSESSMENT, or just say hello</h2>
                         <p class="text-sm text-gray-500 mb-5">No cost, no obligation. We'll reply to schedule a time.</p>
@@ -715,7 +734,7 @@
     <div id="homeStickyCta" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur border-t px-4 pt-3 pb-3 translate-y-full transition-transform duration-200">
         <div class="flex gap-3">
             <a href="tel:+12019087279" onclick="eepTrack('click_call',{location:'sticky'})" class="flex-1 text-center bg-gray-100 text-gray-900 py-3 rounded-2xl font-semibold"><i class="fa-solid fa-phone mr-1"></i> Call</a>
-            <a href="#getStarted" onclick="eepTrack('cta_click',{location:'sticky'})" class="flex-[2] text-center bg-yellow-400 text-blue-900 py-3 rounded-2xl font-bold">Book a free assessment</a>
+            <a href="#getStarted" id="homeStickyMain" onclick="eepTrack('cta_click',{location:'sticky'})" class="flex-[2] text-center bg-yellow-400 text-blue-900 py-3 rounded-2xl font-bold">Book a free assessment</a>
         </div>
     </div>
 
@@ -730,6 +749,47 @@
       new IntersectionObserver(function(entries){
         bar.classList.toggle('translate-y-full', entries[0].isIntersecting || entries[0].boundingClientRect.top > 0);
       }).observe(target);
+    })();
+
+    // Logged in? Show the welcome card instead of the free-assessment form.
+    // app.js calls this whenever the login state changes.
+    (function(){
+      var welcome = document.getElementById('homeWelcome');
+      var wrap = document.getElementById('homeFormWrap');
+      var thanks = document.getElementById('homeFormThanks');
+      var sticky = document.getElementById('homeStickyMain');
+      var showForm = false; // parent clicked "for another child"
+      if (!welcome || !wrap) return;
+      window.eepHomeFormAuth = function(user){
+        var loggedIn = !!user && !showForm;
+        welcome.classList.toggle('hidden', !loggedIn);
+        if (loggedIn) {
+          document.getElementById('homeWelcomeName').textContent = String(user.name || '').split(' ')[0] || 'there';
+          wrap.classList.add('hidden');
+          if (thanks) thanks.classList.add('hidden');
+        } else if (!thanks || thanks.classList.contains('hidden')) {
+          wrap.classList.remove('hidden');
+        }
+        if (sticky) {
+          sticky.textContent = user ? 'Parent Portal' : 'Book a free assessment';
+          sticky.setAttribute('href', user ? '/portal.html' : '#getStarted');
+        }
+      };
+      document.getElementById('homeShowForm').addEventListener('click', function(){
+        showForm = true;
+        var u = window.currentUser || (typeof currentUser !== 'undefined' ? currentUser : null);
+        welcome.classList.add('hidden');
+        wrap.classList.remove('hidden');
+        // Pre-fill what we already know about the parent
+        if (u) {
+          var em = document.getElementById('hlEmail'), nm = document.getElementById('hlName'), ph = document.getElementById('hlPhone');
+          if (em && !em.value) em.value = u.email || '';
+          if (nm && !nm.value) nm.value = u.name || '';
+          if (ph && !ph.value && u.phone) ph.value = u.phone;
+        }
+        var g = document.getElementById('hlGrade'); if (g) g.focus();
+        eepTrack('cta_click', { location: 'welcome_another_child' });
+      });
     })();
 
     // Home page lead form -> /api/leads (same endpoint as /assessment.html).
