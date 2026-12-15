@@ -232,17 +232,18 @@ async function renderKids() {
         <div class="w-14 h-14 rounded-2xl bg-yellow-400 text-blue-900 font-bold text-xl flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
         <div class="min-w-0">
           <p class="font-semibold text-lg truncate">${escapeHtml(k.name)}</p>
-          <p class="text-sm text-gray-500 truncate">${escapeHtml(k.grade || '')}${k.grade && k.classes.length ? ' · ' : ''}${escapeHtml(k.classes.join(', '))}</p>
+          ${k.grade ? `<p class="text-sm text-gray-500 truncate">${/^\d+$/.test(k.grade) ? 'Grade ' : ''}${escapeHtml(k.grade)}</p>` : ''}
         </div>
         <i class="fa-solid fa-chevron-right text-gray-300 ml-auto"></i>
       </div>
-      ${k.counts.total
-        ? `<div class="flex gap-4 mt-5 text-sm">
-             <span class="text-green-700"><i class="fa-solid fa-circle-check mr-1"></i>${k.counts.attended} attended</span>
-             <span class="text-red-600"><i class="fa-solid fa-circle-xmark mr-1"></i>${k.counts.absent} absent</span>
-             <span class="text-gray-500"><i class="fa-regular fa-circle mr-1"></i>${k.counts.upcoming} upcoming</span>
+      ${k.classes.length
+        ? `<div class="mt-5">
+             <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Enrolled classes</p>
+             <ul class="space-y-1.5 text-sm text-gray-700">
+               ${k.classes.map((c) => `<li class="flex gap-2"><i class="fa-solid fa-book-open text-blue-600 mt-0.5"></i><span>${escapeHtml(c)}</span></li>`).join('')}
+             </ul>
            </div>`
-        : '<p class="mt-5 text-sm text-gray-400">No class dates scheduled yet</p>'}
+        : '<p class="mt-5 text-sm text-gray-400">Not enrolled in any classes yet</p>'}
     `;
     grid.appendChild(card);
   });
