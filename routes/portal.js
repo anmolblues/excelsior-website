@@ -16,6 +16,8 @@
 //
 // A past session with no record yet also shows as 'upcoming' to parents
 // (attendance just hasn't been entered); the admin roster flags those.
+// Exception: after-school classes (see isAfterSchool) default to 'attended'
+// once the session is over, unless the student is marked absent.
 const express = require('express');
 const { readTable, writeTable, nextId } = require('../db');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
@@ -174,8 +176,30 @@ function cleanDays(input) {
   return days.join(',');
 }
 
-function sessionStatus(record) {
-  if (!record) return 'upcoming';
+// After-school program (e.g. "After-school Homework Help"): students are
+// marked Present by default. Once a session's time has passed, an enrolled
+// student with no attendance entered counts as present; staff only mark the
+// absences. (Matched on the class subject/title, so new after-school classes
+// get it automatically.)
+function isAfterSchool(cls) {
+  return !!cls && /after[\s-]?school/i.test(`${cls.subject || ''} ${cls.title || ''}`);
+}
+// Current time HH:MM in the center's timezone.
+function nowLocalTime() {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: TIMEZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+}
+// Has this session finished (date before today, or today and past its end time)?
+function sessionOver(session) {
+  const today = todayLocal();
+  if (session.date < today) return true;
+  return session.date === today && !!session.endTime && nowLocalTime() >= session.endTime;
+}
+function defaultsToPresent(cls, session) {
+  return isAfterSchool(cls) && sessionOver(session);
+}
+
+function sessionStatus(record, cls, session) {
+  if (!record) return cls && session && defaultsToPresent(cls, session) ? 'attended' : 'upcoming';
   return record.attendance === 'present' ? 'attended' : 'absent';
 }
 
@@ -211,7 +235,7 @@ function buildSchedule(student) {
         startTime: s.startTime,
         endTime: s.endTime,
         topic: s.topic,
-        status: sessionStatus(recordBySession.get(s.id)),
+        status: sessionStatus(recordBySession.get(s.id), cls, s),
       };
     })
     .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
@@ -278,7 +302,7 @@ router.get('/students/:studentId/sessions/:sessionId', requireAuth, (req, res) =
   let report = null;
   if (entry.status === 'attended') {
     const r = readTable('sessionRecords').find((x) => x.sessionId === sessionId && x.studentId === student.id);
-    report = {
+    if (r) report = {
       score: r.score,
       participation: r.participation,
       homework: r.homework,
@@ -301,16 +325,17 @@ router.get('/admin/sessions', requireAdmin, (req, res) => {
   if (!classId) return res.status(400).json({ error: 'classId is required.' });
   const records = readTable('sessionRecords');
   const classBookings = readTable('bookings').filter((b) => b.classId === classId && b.status !== 'cancelled');
+  const cls = readTable('classes').find((c) => c.id === classId);
   const sessions = readTable('classSessions')
     .filter((s) => s.classId === classId)
     .map((s) => {
       const rs = records.filter((r) => r.sessionId === s.id);
-      return {
-        ...s,
-        present: rs.filter((r) => r.attendance === 'present').length,
-        absent: rs.filter((r) => r.attendance === 'absent').length,
-        enrolled: classBookings.filter((b) => attends(b, s)).length,
-      };
+      const present = rs.filter((r) => r.attendance === 'present').length;
+      const absent = rs.filter((r) => r.attendance === 'absent').length;
+      const enrolled = classBookings.filter((b) => attends(b, s)).length;
+      // After-school: anyone not marked counts as present once the session is over
+      const defaultPresent = defaultsToPresent(cls, s) ? Math.max(0, enrolled - present - absent) : 0;
+      return { ...s, present: present + defaultPresent, absent, enrolled, defaultPresent };
     })
     .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
   res.json({ today: todayLocal(), sessions });
@@ -419,6 +444,8 @@ router.get('/admin/sessions/:id/roster', requireAdmin, (req, res) => {
   const students = readTable('students');
   const records = readTable('sessionRecords').filter((r) => r.sessionId === id);
   const bookings = readTable('bookings').filter((b) => b.classId === session.classId && b.status !== 'cancelled' && attends(b, session));
+  const cls = readTable('classes').find((c) => c.id === session.classId);
+  const defaultPresent = defaultsToPresent(cls, session);
 
   // Resolve each booking to a saved student (needed so reports link to the
   // child the parent sees in the portal). Older bookings without studentId
@@ -435,10 +462,12 @@ router.get('/admin/sessions/:id/roster', requireAdmin, (req, res) => {
     }
     if (seen.has(st.id)) continue;
     seen.add(st.id);
-    roster.push({ studentId: st.id, name: st.name, grade: st.grade || '', record: records.find((r) => r.studentId === st.id) || null });
+    // After-school: no attendance entered + session over = Present by default
+    const saved = records.find((r) => r.studentId === st.id) || null;
+    const record = saved || (defaultPresent ? { attendance: 'present', isDefault: true } : null);
+    roster.push({ studentId: st.id, name: st.name, grade: st.grade || '', record });
   }
   roster.sort((a, b) => a.name.localeCompare(b.name));
-  const cls = readTable('classes').find((c) => c.id === session.classId);
   res.json({ session: { ...session, classTitle: cls ? cls.title : '' }, roster });
 });
 
