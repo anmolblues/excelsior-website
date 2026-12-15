@@ -17,7 +17,8 @@ let scheduleCache = null; // { studentId, data }
 let datesView = 'calendar';
 try { datesView = localStorage.getItem('eepDatesView') || 'calendar'; } catch (e) {}
 let calMonth = null;      // first day of the month shown in the calendar (Date)
-let calSelected = null;   // sessionId currently open
+let calSelected = null;   // sessionId currently open (list view)
+let calSelectedDate = null; // date currently open (calendar view)
 
 // ---------- helpers ----------
 
@@ -296,7 +297,7 @@ document.getElementById('addKidForm').addEventListener('submit', async (e) => {
 
 // ---------- one kid: dates ----------
 
-async function renderKid(studentId, sessionId) {
+async function renderKid(studentId, sessionId, dayDate) {
   show('kidView');
 
   if (!scheduleCache || scheduleCache.studentId !== studentId) {
@@ -322,18 +323,19 @@ async function renderKid(studentId, sessionId) {
     r.classList.toggle('selected', Number(r.dataset.session) === sessionId)
   );
   calSelected = sessionId || null;
-  if (sessionId) {
-    const s = data.sessions.find((x) => x.sessionId === sessionId);
-    if (s) { const [y, m] = s.date.split('-').map(Number); calMonth = new Date(y, m - 1, 1); }
-  }
+  calSelectedDate = dayDate || null;
+  const selDate = dayDate || ((data.sessions.find((x) => x.sessionId === sessionId) || {}).date);
+  if (selDate) { const [y, m] = selDate.split('-').map(Number); calMonth = new Date(y, m - 1, 1); }
   applyDatesView();
   renderAttendanceCalendar();
 
   // On phones the list and detail stack; when a date is open show only the detail.
   const datesPanel = document.getElementById('datesPanel');
-  datesPanel.classList.toggle('hidden', !!sessionId && window.innerWidth < 1024);
+  datesPanel.classList.toggle('hidden', !!(sessionId || dayDate) && window.innerWidth < 1024);
 
-  if (sessionId) {
+  if (dayDate) {
+    renderDayDetail(studentId, dayDate);
+  } else if (sessionId) {
     renderDetail(studentId, sessionId);
   } else {
     document.getElementById('detailContent').classList.add('hidden');
@@ -436,10 +438,10 @@ function renderAttendanceCalendar() {
   for (let d = 1; d <= days; d++) {
     const iso = `${year}-${pad(month + 1)}-${pad(d)}`;
     const list = byDate.get(iso) || [];
-    const sel = list.some((s) => s.sessionId === calSelected);
+    const sel = iso === calSelectedDate || list.some((s) => s.sessionId === calSelected);
     const title = list.map((s) => `${s.classTitle}${s.startTime ? ' · ' + timeRange(s) : ''} — ${s.status === 'attended' ? 'Attended' : s.status === 'absent' ? 'Absent' : 'Not started yet'}`).join('\n');
     cells += `<div class="att-day rounded-xl border ${list.length ? 'has border-gray-200' : 'border-transparent'} ${sel ? 'sel' : ''} ${iso === data.today ? 'today' : ''} p-1 flex flex-col items-center"
-                  ${list.length ? `data-session="${list[0].sessionId}" title="${escapeHtml(title)}" role="button" tabindex="0"` : ''}>
+                  ${list.length ? `data-date="${iso}" title="${escapeHtml(title)}" role="button" tabindex="0"` : ''}>
         <span class="att-num text-[11px] ${list.length ? 'font-semibold text-gray-700' : 'text-gray-300'}">${d}</span>
         <span class="flex flex-wrap justify-center gap-0.5 mt-0.5 text-base leading-none">
           ${list.slice(0, 3).map((s) => `<span data-session="${s.sessionId}">${CAL_ICON[s.status]}</span>`).join('')}
@@ -457,18 +459,14 @@ function renderAttendanceCalendar() {
       ${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x) => `<div>${x}</div>`).join('')}
     </div>
     <div class="grid grid-cols-7 gap-1">${cells}</div>
-    <p class="text-xs text-gray-400 mt-3">Tap a date to see that day's report.</p>`;
+    <p class="text-xs text-gray-400 mt-3">Tap a date to see that day's classes and reports.</p>`;
 
   host.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
     calMonth = new Date(year, month + Number(b.dataset.nav), 1);
     renderAttendanceCalendar();
   }));
   host.querySelectorAll('.att-day.has').forEach((cell) => {
-    const open = (ev) => {
-      const icon = ev.target.closest('[data-session]');
-      const id = icon && icon !== cell ? icon.dataset.session : cell.dataset.session; // a specific class on a 2-class day
-      location.hash = `kid/${studentId}/${id}`;
-    };
+    const open = () => { location.hash = `kid/${studentId}/day/${cell.dataset.date}`; }; // every class that day
     cell.addEventListener('click', open);
     cell.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(ev); } });
   });
@@ -476,22 +474,15 @@ function renderAttendanceCalendar() {
 
 // ---------- one date: report ----------
 
-async function renderDetail(studentId, sessionId) {
-  const box = document.getElementById('detailContent');
-  document.getElementById('detailPlaceholder').style.display = 'none';
-  box.classList.remove('hidden');
-  box.innerHTML = '<div class="bg-white rounded-3xl shadow p-10 text-center text-gray-400"><i class="fa-solid fa-spinner fa-spin"></i></div>';
-
+// One class's report card (HTML) for one date.
+async function reportCard(studentId, sessionId) {
   let data;
   try {
     data = await api(`/portal/students/${studentId}/sessions/${sessionId}`);
   } catch (err) {
-    box.innerHTML = `<div class="bg-white rounded-3xl shadow p-8 text-red-600 text-sm">${escapeHtml(err.message)}</div>`;
-    return;
+    return `<div class="bg-white rounded-3xl shadow p-8 text-red-600 text-sm">${escapeHtml(err.message)}</div>`;
   }
   const s = data.session;
-
-  const mobileBack = `<button onclick="location.hash='kid/${studentId}'" class="lg:hidden text-sm text-blue-600 font-medium mb-3"><i class="fa-solid fa-arrow-left mr-1"></i> All dates</button>`;
   const header = `
     <div class="hero-bg text-white px-6 py-5">
       <p class="text-blue-200 text-xs font-semibold uppercase tracking-wide">${escapeHtml(s.classTitle)}</p>
@@ -500,7 +491,7 @@ async function renderDetail(studentId, sessionId) {
     </div>`;
 
   if (s.status === 'upcoming') {
-    box.innerHTML = mobileBack + `
+    return `
       <div class="bg-white rounded-3xl shadow overflow-hidden">${header}
         <div class="p-10 text-center">
           <i class="fa-regular fa-circle text-4xl text-gray-300 mb-3"></i>
@@ -508,11 +499,10 @@ async function renderDetail(studentId, sessionId) {
           <p class="text-sm text-gray-500 mt-1">A report will be available here after ${escapeHtml(data.student.name.split(' ')[0])} attends.</p>
         </div>
       </div>`;
-    return;
   }
 
   if (s.status === 'absent') {
-    box.innerHTML = mobileBack + `
+    return `
       <div class="bg-white rounded-3xl shadow overflow-hidden">${header}
         <div class="p-10 text-center">
           <i class="fa-solid fa-circle-xmark text-4xl text-red-400 mb-3"></i>
@@ -520,7 +510,6 @@ async function renderDetail(studentId, sessionId) {
           <p class="text-sm text-gray-500 mt-1">There's no report for this class. Questions? <a href="/#contactUs" class="text-blue-600 hover:underline">Contact us</a>.</p>
         </div>
       </div>`;
-    return;
   }
 
   // attended
@@ -548,7 +537,7 @@ async function renderDetail(studentId, sessionId) {
     section('fa-comment', "Teacher's comments", r.comments),
   ].join('');
 
-  box.innerHTML = mobileBack + `
+  return `
     <div class="bg-white rounded-3xl shadow overflow-hidden">${header}
       <div class="p-6 space-y-6">
         <div class="flex items-center gap-2 text-green-700 font-semibold text-sm"><i class="fa-solid fa-circle-check"></i> Attended</div>
@@ -572,12 +561,45 @@ async function renderDetail(studentId, sessionId) {
     </div>`;
 }
 
+function detailLoading() {
+  const box = document.getElementById('detailContent');
+  document.getElementById('detailPlaceholder').style.display = 'none';
+  box.classList.remove('hidden');
+  box.innerHTML = '<div class="bg-white rounded-3xl shadow p-10 text-center text-gray-400"><i class="fa-solid fa-spinner fa-spin"></i></div>';
+  return box;
+}
+function mobileBackHtml(studentId) {
+  return `<button onclick="location.hash='kid/${studentId}'" class="lg:hidden text-sm text-blue-600 font-medium mb-3"><i class="fa-solid fa-arrow-left mr-1"></i> All dates</button>`;
+}
+
+// One class date (from the list view)
+async function renderDetail(studentId, sessionId) {
+  const box = detailLoading();
+  const html = await reportCard(studentId, sessionId);
+  box.innerHTML = mobileBackHtml(studentId) + html;
+}
+
+// Every class on one day (from the calendar view), stacked
+async function renderDayDetail(studentId, date) {
+  const box = detailLoading();
+  const day = scheduleCache.data.sessions.filter((x) => x.date === date);
+  if (!day.length) { box.innerHTML = mobileBackHtml(studentId) + '<div class="bg-white rounded-3xl shadow p-8 text-sm text-gray-500">No classes on this day.</div>'; return; }
+  const cards = await Promise.all(day.map((x) => reportCard(studentId, x.sessionId)));
+  const heading = day.length > 1
+    ? `<p class="text-sm font-semibold text-gray-600 mb-3"><i class="fa-regular fa-calendar mr-1 text-blue-600"></i>${escapeHtml(fmtDate(date, { weekday: 'long', month: 'long', day: 'numeric' }))} · ${day.length} classes</p>`
+    : '';
+  box.innerHTML = mobileBackHtml(studentId) + heading + `<div class="space-y-5">${cards.join('')}</div>`;
+}
+
 // ---------- routing ----------
 
 function route() {
   if (!currentUser) return showLoggedOut();
   const m = location.hash.match(/^#kid\/(\d+)(?:\/(\d+))?$/);
-  if (m) {
+  const md = location.hash.match(/^#kid\/(\d+)\/day\/(\d{4}-\d{2}-\d{2})$/);
+  if (md) {
+    renderKid(Number(md[1]), null, md[2]);
+  } else if (m) {
     renderKid(Number(m[1]), m[2] ? Number(m[2]) : null);
   } else {
     scheduleCache = null; // refresh next time a child is opened
