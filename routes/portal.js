@@ -21,6 +21,7 @@
 const express = require('express');
 const { readTable, writeTable, nextId } = require('../db');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { isParentOf, studentsForUser } = require('../family');
 
 const router = express.Router();
 
@@ -39,16 +40,16 @@ function isValidTime(t) {
   return t === '' || (typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t));
 }
 
-// Bookings that belong to a student. Matches on studentId, and falls back
-// to name + parent account for older bookings made before studentId existed
-// (same rule routes/bookings.js uses for duplicate checks).
+// Bookings that belong to a student. Matches on studentId (whichever parent
+// booked it), and falls back to name + main parent account for older
+// bookings made before studentId existed.
 function bookingsForStudent(student, bookings) {
   return bookings.filter((b) =>
     b.status !== 'cancelled' &&
-    b.userId === student.userId &&
     (b.studentId != null
       ? b.studentId === student.id
-      : (b.studentName || '').trim().toLowerCase() === student.name.trim().toLowerCase())
+      : b.userId === student.userId &&
+        (b.studentName || '').trim().toLowerCase() === student.name.trim().toLowerCase())
   );
 }
 
@@ -208,7 +209,7 @@ function sessionStatus(record, cls, session) {
 function loadOwnedStudent(req, res) {
   const id = parseInt(req.params.studentId, 10);
   const student = readTable('students').find((s) => s.id === id);
-  if (!student || (student.userId !== req.user.id && req.user.role !== 'admin')) {
+  if (!student || (!isParentOf(student, req.user.id) && req.user.role !== 'admin')) {
     res.status(404).json({ error: 'Student not found on your account.' });
     return null;
   }
@@ -254,8 +255,7 @@ router.get('/students', requireAuth, (req, res) => {
     if (!u) return res.status(404).json({ error: 'Parent not found.' });
     parent = { id: u.id, name: u.name };
   }
-  const students = readTable('students')
-    .filter((s) => s.userId === parentId)
+  const students = studentsForUser(parentId)
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const classes = readTable('classes');
   const bookings = readTable('bookings');

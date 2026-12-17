@@ -11,6 +11,7 @@
 const express = require('express');
 const { readTable, writeTable, nextId } = require('../db');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { parentIdsOf, isParentOf, studentsForUser } = require('../family');
 
 const router = express.Router();
 
@@ -20,6 +21,7 @@ const router = express.Router();
 router.get('/', requireAdmin, (req, res) => {
   const students = readTable('students');
   const users = readTable('users');
+  const links = readTable('studentParents');
   const enriched = students
     .map((s) => ({
       ...s,
@@ -27,15 +29,20 @@ router.get('/', requireAdmin, (req, res) => {
         const u = users.find((u) => u.id === s.userId);
         return u ? { id: u.id, name: u.name, email: u.email } : null;
       })(),
+      // Main parent first, then any linked parents (admin-linked only).
+      parents: parentIdsOf(s, links)
+        .map((id) => users.find((u) => u.id === id))
+        .filter(Boolean)
+        .map((u) => ({ id: u.id, name: u.name, email: u.email, primary: u.id === s.userId })),
     }))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   res.json({ students: enriched });
 });
 
-// GET /api/students/me — the current user's own children
+// GET /api/students/me — the current user's own children, including any
+// an admin has linked them to as a second parent
 router.get('/me', requireAuth, (req, res) => {
-  const students = readTable('students')
-    .filter((s) => s.userId === req.user.id)
+  const students = studentsForUser(req.user.id)
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   res.json({ students });
 });
@@ -115,7 +122,7 @@ router.put('/:id', requireAuth, (req, res) => {
 
   const student = students[idx];
   const isAdmin = req.user.role === 'admin';
-  if (student.userId !== req.user.id && !isAdmin) {
+  if (!isParentOf(student, req.user.id) && !isAdmin) {
     return res.status(403).json({ error: 'You can only edit your own students.' });
   }
 
@@ -132,6 +139,12 @@ router.put('/:id', requireAuth, (req, res) => {
       return res.status(404).json({ error: 'That parent account was not found.' });
     }
     userId = newUserId;
+  }
+  if (userId !== student.userId) {
+    // The new main parent may have been a linked parent: drop that link.
+    const links = readTable('studentParents');
+    const rest = links.filter((l) => !(l.studentId === student.id && l.userId === userId));
+    if (rest.length !== links.length) writeTable('studentParents', rest);
   }
 
   students[idx] = {
@@ -164,7 +177,48 @@ router.delete('/:id', requireAuth, (req, res) => {
 
   students.splice(idx, 1);
   writeTable('students', students);
+  const links = readTable('studentParents');
+  if (links.some((l) => l.studentId === student.id)) {
+    writeTable('studentParents', links.filter((l) => l.studentId !== student.id));
+  }
 
+  res.json({ ok: true });
+});
+
+// POST /api/students/:id/parents — admin-only: link another parent account
+// to a student (e.g. a second parent). body: { userId }. The linked parent
+// sees the child in My Children / Parent Portal and My Bookings.
+router.post('/:id/parents', requireAdmin, (req, res) => {
+  const student = readTable('students').find((s) => s.id === parseInt(req.params.id, 10));
+  if (!student) return res.status(404).json({ error: 'Student not found.' });
+
+  const userId = parseInt(req.body.userId, 10);
+  const parent = readTable('users').find((u) => u.id === userId);
+  if (!parent) return res.status(404).json({ error: 'That parent account was not found.' });
+
+  const links = readTable('studentParents');
+  if (isParentOf(student, userId, links)) {
+    return res.status(409).json({ error: `${parent.name} is already a parent of ${student.name}.` });
+  }
+  links.push({ id: nextId('studentParents'), studentId: student.id, userId, createdAt: new Date().toISOString() });
+  writeTable('studentParents', links);
+  res.status(201).json({ ok: true });
+});
+
+// DELETE /api/students/:id/parents/:userId — admin-only: unlink a parent.
+// The main parent (students.userId) can't be removed this way; to change
+// who that is, edit the student and pick a different parent account.
+router.delete('/:id/parents/:userId', requireAdmin, (req, res) => {
+  const student = readTable('students').find((s) => s.id === parseInt(req.params.id, 10));
+  if (!student) return res.status(404).json({ error: 'Student not found.' });
+  const userId = parseInt(req.params.userId, 10);
+  if (userId === student.userId) {
+    return res.status(400).json({ error: "The main parent can't be removed. Edit the student to change the main parent." });
+  }
+  const links = readTable('studentParents');
+  const rest = links.filter((l) => !(l.studentId === student.id && l.userId === userId));
+  if (rest.length === links.length) return res.status(404).json({ error: 'That parent is not linked to this student.' });
+  writeTable('studentParents', rest);
   res.json({ ok: true });
 });
 

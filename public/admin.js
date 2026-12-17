@@ -534,7 +534,7 @@ async function loadStudents() {
       <td class="px-4 py-3 font-medium">${escapeHtml(s.name)}</td>
       <td class="px-4 py-3">${escapeHtml(s.grade || '—')}</td>
       <td class="px-4 py-3">${s.age || '—'}</td>
-      <td class="px-4 py-3">${s.parent ? escapeHtml(s.parent.name) + '<br><span class="text-xs text-gray-400">' + escapeHtml(s.parent.email) + '</span>' : '—'}</td>
+      <td class="px-4 py-3">${parentsCell(s)}</td>
       <td class="px-4 py-3 text-xs text-gray-500">${escapeHtml(s.notes || '')}</td>
       <td class="px-4 py-3 text-right whitespace-nowrap">
         <button onclick="openStudentForm(${s.id})" class="text-blue-600 hover:underline mr-3">Edit</button>
@@ -543,6 +543,67 @@ async function loadStudents() {
     `;
     tbody.appendChild(tr);
   });
+}
+
+// Parents column: main parent first, then linked parents (each with a
+// remove ×), and an "+ Add parent" link that turns into a picker.
+function parentsCell(s) {
+  const parents = s.parents || (s.parent ? [{ ...s.parent, primary: true }] : []);
+  const rows = parents.map(p => `
+    <div class="mb-1">
+      ${escapeHtml(p.name)}${p.primary && parents.length > 1 ? ' <span class="text-[10px] uppercase tracking-wide text-gray-400">main</span>' : ''}
+      ${p.primary ? '' : `<button onclick="unlinkParent(${s.id}, ${p.id})" title="Remove this parent" class="ml-1 text-red-500 hover:text-red-700">&times;</button>`}
+      <br><span class="text-xs text-gray-400">${escapeHtml(p.email)}</span>
+    </div>`).join('');
+  return `${rows || '—'}
+    <div id="addParent-${s.id}"><button onclick="showAddParent(${s.id})" class="text-xs text-blue-600 hover:underline">+ Add parent</button></div>`;
+}
+
+function showAddParent(studentId) {
+  const s = allStudents.find(x => x.id === studentId);
+  const have = new Set((s.parents || []).map(p => p.id).concat(s.userId));
+  const options = allUsers
+    .filter(u => u.role !== 'admin' && !have.has(u.id))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(u => `<option value="${u.id}">${escapeHtml(u.name)} (${escapeHtml(u.email)})</option>`).join('');
+  const box = document.getElementById(`addParent-${studentId}`);
+  if (!options) {
+    box.innerHTML = '<span class="text-xs text-gray-500">No other parent accounts. The other parent needs to sign up first.</span>';
+    return;
+  }
+  box.innerHTML = `
+    <select id="addParentSel-${studentId}" class="mt-1 border rounded px-2 py-1 text-xs max-w-[14rem]">
+      <option value="">Select a parent account…</option>${options}
+    </select>
+    <div class="mt-1">
+      <button onclick="linkParent(${studentId})" class="text-xs bg-blue-600 text-white rounded px-2 py-0.5 hover:bg-blue-700">Add</button>
+      <button onclick="loadStudents()" class="text-xs text-gray-500 hover:underline ml-1">Cancel</button>
+    </div>`;
+}
+
+async function linkParent(studentId) {
+  const userId = document.getElementById(`addParentSel-${studentId}`).value;
+  if (!userId) return showToast('Pick a parent account first.', true);
+  try {
+    await api(`/students/${studentId}/parents`, { method: 'POST', body: JSON.stringify({ userId }) });
+    showToast('Parent linked.');
+    await loadStudents();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+async function unlinkParent(studentId, userId) {
+  const s = allStudents.find(x => x.id === studentId);
+  const p = (s.parents || []).find(x => x.id === userId);
+  if (!confirm(`Remove ${p ? p.name : 'this parent'} from ${s.name}? They will no longer see ${s.name} in their Parent Portal.`)) return;
+  try {
+    await api(`/students/${studentId}/parents/${userId}`, { method: 'DELETE' });
+    showToast('Parent removed.');
+    await loadStudents();
+  } catch (err) {
+    showToast(err.message, true);
+  }
 }
 
 function populateStudentParentOptions(selectedUserId) {
@@ -1545,8 +1606,10 @@ function populateParentView() {
   const current = sel.value;
   const kidsByParent = new Map();
   allStudents.forEach((s) => {
-    if (!kidsByParent.has(s.userId)) kidsByParent.set(s.userId, []);
-    kidsByParent.get(s.userId).push(s.name);
+    (s.parents && s.parents.length ? s.parents.map((p) => p.id) : [s.userId]).forEach((pid) => {
+      if (!kidsByParent.has(pid)) kidsByParent.set(pid, []);
+      kidsByParent.get(pid).push(s.name);
+    });
   });
   const parents = [...allUsers]
     .filter((u) => kidsByParent.has(u.id) || u.role !== 'admin')

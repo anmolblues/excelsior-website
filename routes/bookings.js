@@ -3,6 +3,7 @@ const express = require('express');
 const { readTable, writeTable, nextId } = require('../db');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 const { sendAdminNotice } = require('../mailer');
+const { isParentOf, studentsForUser } = require('../family');
 
 const router = express.Router();
 
@@ -49,7 +50,7 @@ router.post('/', requireAuth, (req, res) => {
   }
 
   if (studentId) {
-    const idx = students.findIndex(s => s.id === parseInt(studentId, 10) && s.userId === req.user.id);
+    const idx = students.findIndex(s => s.id === parseInt(studentId, 10) && isParentOf(s, req.user.id));
     if (idx === -1) {
       return res.status(404).json({ error: 'That student was not found on your account.' });
     }
@@ -93,15 +94,15 @@ router.post('/', requireAuth, (req, res) => {
     return res.status(409).json({ error: 'Sorry, this class is full.' });
   }
 
-  // Avoid the same parent double-booking the same child for the same
-  // class — prefer matching by studentId (the reliable link now that one
-  // exists), falling back to a name match for legacy bookings made before
-  // studentId existed.
+  // Avoid double-booking the same child for the same class — prefer
+  // matching by studentId (whichever parent booked it), falling back to a
+  // name match for legacy bookings made before studentId existed.
   const duplicate = bookings.find(b =>
     b.classId === cls.id &&
-    b.userId === req.user.id &&
     b.status !== 'cancelled' &&
-    (b.studentId != null ? b.studentId === student.id : b.studentName.toLowerCase() === student.name.toLowerCase())
+    (b.studentId != null
+      ? b.studentId === student.id
+      : b.userId === req.user.id && b.studentName.toLowerCase() === student.name.toLowerCase())
   );
   if (duplicate) {
     return res.status(409).json({ error: `${student.name} is already enrolled in this class.` });
@@ -142,9 +143,13 @@ router.post('/', requireAuth, (req, res) => {
   });
 });
 
-// GET /api/bookings/me — list the current user's bookings, with class details attached
+// GET /api/bookings/me — the current user's bookings plus any booking for
+// one of their children (incl. children linked to them as a second
+// parent), with class details attached
 router.get('/me', requireAuth, (req, res) => {
-  const bookings = readTable('bookings').filter(b => b.userId === req.user.id);
+  const myStudentIds = new Set(studentsForUser(req.user.id).map(s => s.id));
+  const bookings = readTable('bookings').filter(b =>
+    b.userId === req.user.id || (b.studentId != null && myStudentIds.has(b.studentId)));
   const classes = readTable('classes');
 
   const enriched = bookings.map(b => ({

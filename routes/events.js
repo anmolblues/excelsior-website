@@ -13,6 +13,7 @@
 const express = require('express');
 const { readTable, writeTable, nextId } = require('../db');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { isParentOf, studentsForUser } = require('../family');
 
 const router = express.Router();
 
@@ -337,10 +338,12 @@ router.delete('/admin/:id', requireAdmin, (req, res) => {
   res.json({ ok: true });
 });
 
-// GET /api/events/my-registrations — the current user's own registrations
+// GET /api/events/my-registrations — the current user's own registrations,
+// plus any for one of their children (incl. linked second-parent children)
 router.get('/my-registrations', requireAuth, (req, res) => {
+  const myStudentIds = new Set(studentsForUser(req.user.id).map((s) => s.id));
   const registrations = readTable('eventRegistrations')
-    .filter((r) => r.userId === req.user.id)
+    .filter((r) => r.userId === req.user.id || (r.studentId != null && myStudentIds.has(r.studentId)))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   res.json({ registrations });
 });
@@ -410,7 +413,7 @@ router.post('/:id/register', requireAuth, (req, res) => {
   }
 
   if (studentId) {
-    const idx = students.findIndex((s) => s.id === parseInt(studentId, 10) && s.userId === req.user.id);
+    const idx = students.findIndex((s) => s.id === parseInt(studentId, 10) && isParentOf(s, req.user.id));
     if (idx === -1) {
       return res.status(404).json({ ok: false, error: 'That student was not found on your account.' });
     }
@@ -455,9 +458,10 @@ router.post('/:id/register', requireAuth, (req, res) => {
   const duplicate = registrations.find(
     (r) =>
       r.eventId === eventId &&
-      r.userId === req.user.id &&
       r.status !== 'cancelled' &&
-      (r.studentId != null ? r.studentId === student.id : r.studentName.toLowerCase() === student.name.toLowerCase())
+      (r.studentId != null
+        ? r.studentId === student.id
+        : r.userId === req.user.id && r.studentName.toLowerCase() === student.name.toLowerCase())
   );
   if (duplicate) {
     return res.status(409).json({ ok: false, error: `${student.name} is already registered for this session.` });

@@ -135,6 +135,20 @@ db.exec(`
 
   CREATE INDEX IF NOT EXISTS idx_students_userId ON students(userId);
 
+  -- Extra parent accounts linked to a student (e.g. a second parent),
+  -- linked by an admin only. students.userId stays the main parent; a
+  -- row here gives another account the same view of that child (Parent
+  -- Portal, bookings, enrolling). See family.js.
+  CREATE TABLE IF NOT EXISTS studentParents (
+    id        INTEGER PRIMARY KEY,
+    studentId INTEGER NOT NULL,
+    userId    INTEGER NOT NULL,
+    createdAt TEXT NOT NULL,
+    UNIQUE (studentId, userId)
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_studentParents_userId ON studentParents(userId);
+
   -- Workshop Events (calendar.html). Mirrors the columns of the old Google
   -- Sheet "Events" tab. One row = one event *or* one recurring series;
   -- routes/events.js expands a series into dated occurrences on the fly.
@@ -344,6 +358,7 @@ const TABLE_COLUMNS = {
   passwordResets: ['id', 'userId', 'tokenHash', 'expiresAt', 'used', 'createdAt'],
   eventRegistrations: ['id', 'userId', 'eventId', 'eventName', 'eventDate', 'studentName', 'studentGrade', 'studentAge', 'optIn', 'status', 'createdAt', 'studentId'],
   students: ['id', 'userId', 'name', 'grade', 'age', 'notes', 'createdAt'],
+  studentParents: ['id', 'studentId', 'userId', 'createdAt'],
   classSessions: ['id', 'classId', 'date', 'startTime', 'endTime', 'topic', 'createdAt'],
   sessionRecords: ['id', 'sessionId', 'studentId', 'attendance', 'score', 'participation', 'homework', 'skills', 'strengths', 'improve', 'comments', 'createdAt', 'updatedAt'],
   events: ['id', 'slug', 'status', 'name', 'category', 'eventType', 'grades', 'date', 'recurrence', 'recurrenceEnds', 'skipDates', 'startTime', 'endTime', 'capacity', 'createdAt', 'price'],
